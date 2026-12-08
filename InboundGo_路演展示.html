@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InboundGo · 关于我们 — 入境那些事，跟着做就行</title>
+<meta name="description" content="InboundGo 关于我们：按决赛路演稿编排。动态图表、同题实测对照、嵌入式录屏与三客群实证、测算器与答辩深挖面板；支持演讲模式全屏翻页。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== InboundGo 路演展示 · 沿用总门户设计系统 v5（墨绿 × 暖米 × 珊瑚） ===== */
+:root{
+  --pine-950:#071F1B;--pine-900:#0A2A23;--pine-800:#0F3A2F;--pine-700:#14503F;
+  --pine-600:#1B5E47;--pine-500:#2E7D5B;--pine-200:#BFDCCB;--pine-100:#E1EEE5;--pine-050:#F0F6F1;
+  --cream-050:#FBF8F1;--cream-100:#F6F0E3;--cream-200:#EDE5D3;
+  --coral-600:#CE5738;--coral-500:#E07A5F;--coral-400:#EB9A81;--coral-100:#FBE9E2;
+  --gold-500:#C2A14E;--gold-100:#F4EDDA;
+  --ink-900:#161D1A;--ink-700:#37443F;--ink-600:#4F5D57;--ink-500:#6C7B74;--ink-400:#8C9A92;--ink-200:#D6DED8;
+  --bg:#FBF8F1;--surface:#FFFFFF;--surface-2:#F7F3E8;
+  --line:#E9E2D2;--line-strong:#DAD2BD;
+  --font-sans:"Inter","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;--sp-12:48px;--sp-16:64px;
+  --r-sm:12px;--r-md:16px;--r-lg:22px;--r-xl:32px;--r-full:999px;
+  --sh-2:0 2px 6px rgba(70,56,30,.06),0 10px 26px rgba(70,56,30,.07);
+  --sh-3:0 8px 24px rgba(70,56,30,.09),0 2px 8px rgba(70,56,30,.05);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --maxw:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink-900);font-family:var(--font-sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--pine-700)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ico{display:inline-flex;width:18px;height:18px;flex:0 0 18px}
+.ico svg{width:100%;height:100%}
+#scrollprog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pine-600),var(--coral-500));z-index:80}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.97);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px);height:64px;display:flex;align-items:center;gap:var(--sp-6)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--pine-800);font-weight:700}
+.brand .ico{width:26px;height:26px;color:var(--pine-700)}
+.brand small{font-weight:500;color:var(--ink-500);font-size:.8rem;margin-left:2px}
+.nav{display:flex;gap:var(--sp-5);margin-left:auto}
+.nav a{text-decoration:none;color:var(--ink-600);font-size:.92rem;font-weight:500;padding:6px 2px;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--pine-700)}
+.nav a.on{color:var(--pine-700);border-bottom-color:var(--coral-500);font-weight:700}
+.btn-ai{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;background:var(--pine-700);color:#fff;font-weight:650;font-size:.88rem;border-radius:var(--r-full);padding:9px 18px;font-family:inherit;transition:background .2s var(--ease)}
+.btn-ai:hover{background:var(--pine-600)}
+@media(max-width:760px){.nav{display:none}}
+/* 左侧章节导轨 */
+#rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px}
+#rail a{position:relative;width:9px;height:9px;border-radius:50%;background:var(--ink-200);transition:all .25s var(--ease)}
+#rail a.on{background:var(--coral-500);transform:scale(1.35)}
+#rail a::after{content:attr(data-t);position:absolute;left:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.72rem;color:var(--ink-600);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#rail a:hover::after{opacity:1}
+@media(max-width:1180px){#rail{display:none}}
+.section{padding:var(--sp-12) 0}
+.section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:center;gap:10px;color:var(--ink-500);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 var(--sp-6)}
+.sec-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.deep-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--pine-700);font-size:.74rem;font-weight:700;letter-spacing:.04em;border-radius:var(--r-full);padding:4px 12px;cursor:pointer;font-family:inherit;transition:all .2s var(--ease);text-transform:none}
+.deep-btn:hover{border-color:var(--coral-500);color:var(--coral-600)}
+.sec-title{font-family:var(--font-serif);font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.24;margin:0 0 var(--sp-3);color:var(--ink-900);text-wrap:balance}
+.sec-lead{color:var(--ink-600);max-width:64ch;margin:0 0 var(--sp-8)}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--gold-100);border:1px solid #EADFC2;border-radius:var(--r-sm);padding:var(--sp-4) var(--sp-5);font-size:.88rem;color:#6B5416;margin:var(--sp-6) 0 0}
+.note.green{background:var(--pine-050);border-color:var(--pine-200);color:var(--pine-800)}
+.mock-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;font-size:.86rem}
+.mock-table th{background:var(--pine-050);color:var(--pine-800);text-align:left;font-size:.78rem;letter-spacing:.04em;padding:10px 16px;border-bottom:1px solid var(--line)}
+.mock-table td{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--ink-700);vertical-align:top;line-height:1.6}
+.mock-table tr:last-child td{border-bottom:0}
+.mock-table td.hl{color:var(--pine-800);font-weight:700}
+.mock-table tbody tr{transition:background .2s}
+.mock-table tbody tr:hover{background:var(--cream-050)}
+.mock-table td.us{background:var(--pine-050)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:var(--r-full);padding:2px 10px;white-space:nowrap}
+.pill.done{background:var(--pine-100);color:var(--pine-700)}
+.pill.doing{background:var(--coral-100);color:var(--coral-600)}
+.pill.todo{background:var(--cream-200);color:var(--ink-600)}
+.pill.gold{background:var(--gold-100);color:#8A6D1F}
+.crumb{padding:var(--sp-4) 0 0;font-size:.84rem;color:var(--ink-500)}
+.crumb a{color:var(--pine-600);text-decoration:none}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:var(--sp-8) 0;margin-top:var(--sp-12)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-8);font-size:.8rem;color:var(--ink-500)}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+/* ---------- 封面：节点连线 ---------- */
+.show-hero{position:relative;background:linear-gradient(180deg,var(--pine-050),var(--cream-050) 70%);border-bottom:1px solid var(--line);overflow:hidden}
+.show-hero .wrap{padding-top:var(--sp-16);padding-bottom:var(--sp-12);position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:var(--sp-8);align-items:center}
+.show-hero .eyebrow{color:var(--coral-600)}
+.show-hero h1{font-family:var(--font-serif);font-weight:600;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.18;margin:var(--sp-4) 0 var(--sp-4);max-width:22ch;text-wrap:balance}
+.show-hero .sub{color:var(--ink-600);max-width:56ch;font-size:clamp(.95rem,1.3vw,1.08rem);margin:0 0 var(--sp-6)}
+.hero-cta{display:flex;gap:var(--sp-4);flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--coral-500);color:#fff;font-weight:650;font-size:.92rem;border-radius:var(--r-full);padding:12px 24px;font-family:inherit;transition:background .2s var(--ease),transform .2s var(--ease)}
+.btn-p:hover{background:var(--coral-600);transform:translateY(-2px)}
+.btn-s{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);cursor:pointer;background:var(--surface);color:var(--pine-800);font-weight:650;font-size:.92rem;border-radius:var(--r-full);padding:12px 24px;font-family:inherit;text-decoration:none;transition:border-color .2s var(--ease)}
+.btn-s:hover{border-color:var(--pine-500)}
+.flowcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);box-shadow:var(--sh-2)}
+.flowcard .t{font-size:.76rem;font-weight:700;letter-spacing:.1em;color:var(--ink-500);text-transform:uppercase;margin:0 0 6px}
+.flowcard svg{width:100%;display:block}
+.hero-kpis{display:flex;gap:var(--sp-6);margin-top:var(--sp-6);flex-wrap:wrap}
+.hero-sched{margin:6px 0 0;font-size:.78rem;font-weight:600;color:var(--ink-500);letter-spacing:.02em}
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);margin:0 0 var(--sp-6)}
+.val-card{border-radius:var(--r-md);padding:var(--sp-5) var(--sp-6);color:#fff}
+.val-card:nth-child(1){background:var(--pine-700)}
+.val-card:nth-child(2){background:var(--pine-600)}
+.val-card:nth-child(3){background:var(--coral-600)}
+.val-card b{display:block;font-family:var(--font-serif);font-size:1.15rem;margin-bottom:4px}
+.val-card span{font-size:.82rem;opacity:.85;line-height:1.55;display:block}
+@media(max-width:980px){.val-grid{grid-template-columns:1fr}}
+.hero-kpis div{border-left:3px solid var(--coral-500);padding-left:12px}
+.hero-kpis b{display:block;font-family:var(--font-serif);font-size:1.5rem;color:var(--pine-800);line-height:1.2}
+.hero-kpis b small{font-size:.6em;margin-left:2px;color:var(--ink-600)}
+.hero-kpis span{font-size:.76rem;color:var(--ink-500)}
+.flow-ends{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:var(--sp-4);padding-top:var(--sp-4)}
+.flow-ends span{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--ink-600)}
+.flow-ends i{width:8px;height:8px;border-radius:50%}
+.hero-nav{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:var(--sp-4)}
+.hero-nav a{font-size:.78rem;font-weight:600;color:var(--ink-600);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-full);padding:5px 13px;transition:all .2s var(--ease)}
+.hero-nav a:hover{border-color:var(--pine-500);color:var(--pine-700)}
+/* 演讲模式：摘要一屏放下 */
+body.present .psec{padding:22px clamp(24px,6vw,90px) 64px}
+body.present .sec-lead{margin-bottom:14px}
+body.present .sum-card{padding:12px 16px}
+body.present .sum-card p{font-size:.8rem}
+body.present .sum-fig{margin-top:12px;padding:8px}
+body.present .sum-fig img{max-height:22vh;width:auto;margin:0 auto}
+body.present .figcap{margin:4px 0 0}
+body.present .hero-kpis{margin-top:14px}
+body.present .hero-nav{padding-top:10px}
+@media(max-height:800px){
+  body.present .sec-title{font-size:1.5rem;margin-bottom:6px}
+  body.present .sec-lead{margin-bottom:10px;font-size:.88rem}
+  body.present .sum-grid{gap:10px}
+  body.present .sum-card{padding:10px 14px}
+  body.present .sum-card p{font-size:.78rem;line-height:1.5}
+  body.present .sum-fig{margin-top:8px;padding:6px}
+  body.present .sum-fig img{max-height:18vh}
+  body.present .sum-fig .figcap{display:none}
+}
+.flow line,.flow path.link{stroke-dasharray:6 7;animation:dash 2.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-52}}
+.flow circle.node{animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.scrollcue{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);color:var(--ink-400);font-size:.72rem;letter-spacing:.2em;animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+/* ---------- Bento 数据卡 ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--sp-4)}
+.bcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-6);position:relative;overflow:hidden;transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+.bcard:hover{border-color:var(--pine-500);box-shadow:var(--sh-2);transform:translateY(-3px)}
+.bcard .lab{font-size:.76rem;font-weight:700;letter-spacing:.08em;color:var(--ink-500);margin:0 0 8px}
+.bcard .big{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--pine-800);line-height:1.1}
+.bcard .big small{font-size:.42em;font-weight:600;margin-left:4px;color:var(--ink-600)}
+.bcard .d{color:var(--ink-500);font-size:.8rem;line-height:1.55;margin:8px 0 0}
+.bcard.hero-n{grid-column:span 4;background:linear-gradient(150deg,var(--pine-800),var(--pine-950));border-color:var(--pine-800)}
+.bcard.hero-n .lab{color:var(--pine-200)}
+.bcard.hero-n .big{color:#fff}
+.bcard.hero-n .big small{color:var(--pine-200)}
+.bcard.hero-n .d{color:rgba(255,255,255,.7)}
+.bcard.hero-n svg{position:absolute;right:18px;bottom:14px;width:46%;opacity:.9}
+.bcard.s2{grid-column:span 2}
+.bcard.s3{grid-column:span 3}
+.bcard.s6{grid-column:span 6}
+.bcard.coral .big{color:var(--coral-600)}
+.minibars{display:flex;align-items:flex-end;gap:10px;height:64px;margin-top:10px}
+.minibars i{flex:1;border-radius:6px 6px 0 0;background:var(--coral-400);transform:scaleY(0);transform-origin:bottom;transition:transform .9s var(--ease) .2s}
+.minibars i:last-child{background:var(--coral-600)}
+.grow.in .minibars i{transform:scaleY(1)}
+.minibars-l{display:flex;gap:10px;font-size:.7rem;color:var(--ink-500);margin-top:4px}
+.minibars-l span{flex:1;text-align:center}
+/* ---------- 滚动叙事痛点 ---------- */
+.scrolly{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--sp-8);align-items:start}
+.scrolly-left{position:sticky;top:96px}
+.scrolly-left .idx{font-family:var(--font-serif);font-size:clamp(3rem,7vw,5rem);font-weight:700;color:var(--coral-500);line-height:1;transition:opacity .3s}
+.stepcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line-strong);border-radius:var(--r-md);padding:var(--sp-5) var(--sp-6);margin-bottom:var(--sp-4);opacity:.82;transition:opacity .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease)}
+.why3{grid-template-columns:repeat(3,1fr)!important}
+    body.present .mkt-extra{display:none}
+    .four{grid-template-columns:repeat(4,1fr)!important}
+    .four .sum-card{grid-column:auto!important}
+    .two{grid-template-columns:repeat(2,1fr)!important}
+    .two{grid-template-columns:repeat(2,1fr)!important}
+    .two .sum-card{grid-column:auto!important}
+    .three{grid-template-columns:repeat(3,1fr)!important}
+    .three .sum-card{grid-column:auto!important}
+    .three .sum-card:nth-child(6){display:block!important;grid-column:auto!important}
+    .chain{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:#fff;border:1px dashed #CFE3D9;border-radius:12px;padding:11px 15px;margin:14px 0 4px;font-size:.82rem;color:#33413B}
+    .chain b{color:#14503F}
+    .chain span{background:#F0F6F1;border:1px solid #CFE3D9;border-radius:8px;padding:3px 9px;font-weight:700;color:#1B5E47}
+    .chain em{font-style:normal;color:#6B7C74}
+    .idgate{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;margin:16px 0 8px}
+    .idgate h3{font-size:1rem;margin:0 0 6px;color:var(--pine-700)}
+    .idgate p{font-size:.82rem;color:var(--ink-600);margin:0 0 12px}
+    .idchips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+    .idchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.82rem;cursor:pointer;color:var(--ink-700)}
+    .idchip.on{background:var(--pine-700);color:#fff;border-color:var(--pine-700)}
+    #idInd{display:none;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.82rem;background:#fff}
+    #idPrompt{width:100%;min-height:96px;border:1px dashed #CFE3D9;background:#F7FBF8;border-radius:10px;padding:10px 12px;font-size:.8rem;line-height:1.6;color:#33413B;resize:vertical}
+    .idbtns{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+    .idtip{font-size:.76rem;color:var(--pine-700)}
+    .three .sum-card:nth-child(6){display:block!important;grid-column:auto!important}
+    .mtag{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+    .mtag.live{background:#DCEFE3;color:#14503F}
+    .mtag.core{background:#FBE3DA;color:#B4442A}
+    .mtag.plan{background:#F6EBCF;color:#7A5B12}
+    .ex{background:#F8F5EC;border-left:3px solid var(--coral-500);border-radius:0 8px 8px 0;padding:9px 12px;margin-top:10px;font-size:.8rem;line-height:1.55;color:var(--ink-700)}
+    .ex b{color:var(--ink-900)}
+    .basebar{background:#14503F;color:#EAF3EE;border-radius:var(--r-md);padding:14px 18px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:16px 0 18px}
+    .basebar .k{font-size:.72rem;letter-spacing:.08em;color:#9CC6B2}
+    .basebar .v{font-size:.95rem;font-weight:700}
+    .basebar .d{flex:1;min-width:240px;font-size:.8rem;color:#CFE3D9}
+    .evi{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+    .evi span{font-size:.76rem;background:#F0F6F1;border:1px solid #CFE3D9;color:#14503F;border-radius:999px;padding:4px 10px}
+    .stat{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:.72rem}
+    .stat i{font-style:normal;background:#EEF4F0;border:1px solid #CFE3D9;color:#1B5E47;border-radius:6px;padding:2px 7px}
+    .stat i.hot{background:#14503F;color:#fff;border-color:#14503F}
+    .why3 .sum-card{grid-column:auto!important;padding:12px 14px}
+    .why3 .sum-card h3{font-size:.92rem}
+    .why3 .sum-card p{font-size:.8rem;line-height:1.5}
+    .stepcard.on{opacity:1;border-left-color:var(--coral-500);transform:translateX(6px);box-shadow:0 10px 26px rgba(20,80,63,.10)}
+.stepcard h3{margin:0 0 6px;font-family:var(--font-serif);font-size:1.15rem;color:var(--pine-800)}
+.stepcard p{margin:0;font-size:.88rem;color:var(--ink-600)}
+.stepcard .no{font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--coral-600)}
+.chain{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4);margin-top:var(--sp-5)}
+.chain svg{width:100%;display:block}
+/* ---------- 方案节点图 ---------- */
+.hub{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5);margin-bottom:var(--sp-6)}
+.hub svg{width:100%;display:block}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+.sum-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-5) var(--sp-6);transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+.sum-card:hover{border-color:var(--pine-500);box-shadow:var(--sh-2);transform:translateY(-3px)}
+.sum-card h3{margin:0 0 6px;font-size:.95rem;color:var(--pine-700)}
+.sum-card p{margin:0;font-size:.85rem;color:var(--ink-600);line-height:1.6}
+.sum-fig{margin-top:var(--sp-5);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4)}
+.sum-fig img{display:block;width:100%;border-radius:var(--r-sm)}
+.figcap{color:var(--ink-500);font-size:.76rem;text-align:center;margin:8px 0 0}
+.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4)}
+.chart-box svg{width:100%;display:block}
+.chart-box .t{font-size:.8rem;font-weight:700;color:var(--ink-700);text-align:center;margin-top:4px}
+.grow rect.bar{transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform 1s var(--ease) .15s}
+.grow.in rect.bar{transform:scaleY(1)}
+.grow polyline{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s var(--ease) .3s}
+.grow.in polyline{stroke-dashoffset:0}
+.quote-card{background:var(--pine-050);border:1px solid var(--pine-200);border-radius:var(--r-md);padding:var(--sp-6) var(--sp-8);font-family:var(--font-serif);font-size:clamp(.95rem,1.4vw,1.12rem);line-height:1.8;color:var(--ink-900)}
+.quote-src{color:var(--ink-500);font-size:.78rem;margin:8px 0 0}
+.takeaway{margin:var(--sp-6) 0 0;padding:var(--sp-4) var(--sp-6);border-left:4px solid var(--coral-500);background:var(--coral-100);border-radius:0 var(--r-sm) var(--r-sm) 0;color:var(--coral-600);font-weight:650;font-size:.95rem}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5)}
+.sol-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-8)}
+.sol-card .who{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--coral-600);margin-bottom:var(--sp-3)}
+.sol-card h3{font-family:var(--font-serif);font-size:1.25rem;margin:0 0 var(--sp-3)}
+.sol-card p{margin:0;color:var(--ink-600);font-size:.92rem}
+.position{font-family:var(--font-serif);font-size:clamp(1.1rem,2vw,1.5rem);font-weight:600;color:var(--pine-800);margin:var(--sp-8) 0 var(--sp-2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3);margin-top:var(--sp-5)}
+.steps span{color:#fff;text-align:center;padding:10px 6px;font-size:.88rem;font-weight:650;border-radius:var(--r-sm)}
+.steps span:nth-child(1){background:var(--pine-700)}
+.steps span:nth-child(2){background:var(--coral-600)}
+.steps span:nth-child(3){background:var(--pine-600)}
+.steps span:nth-child(4){background:var(--ink-500)}
+.cmp-grid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:var(--sp-4);align-items:stretch;margin-top:var(--sp-6)}
+.cmp-side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-5)}
+.cmp-side.us{background:var(--pine-050);border-color:var(--pine-200)}
+.cmp-side h4{margin:0 0 8px;font-size:.9rem;color:var(--pine-700)}
+.cmp-side p{margin:0;font-size:.84rem;color:var(--ink-600);line-height:1.65}
+.cmp-fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3);display:flex;flex-direction:column}
+.cmp-fig img{width:100%;border-radius:var(--r-sm);flex:1;object-fit:contain;background:var(--pine-950)}
+.tabs{display:flex;gap:8px;margin:0 0 var(--sp-4);flex-wrap:wrap;align-items:center}
+.tabs button{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-700);border-radius:var(--r-full);padding:7px 16px;font-size:.84rem;cursor:pointer;font-family:inherit;font-weight:600;transition:all .2s var(--ease)}
+.tabs button.on{background:var(--pine-700);border-color:var(--pine-700);color:#fff}
+.tabs a{margin-left:auto;font-size:.84rem;text-decoration:none}
+.live-frame{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;height:min(62vh,640px)}
+.live-frame iframe{width:100%;height:100%;border:0;display:block}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);margin-top:var(--sp-6)}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column}
+.case-head{padding:var(--sp-4) var(--sp-5);color:#fff;font-weight:700;font-size:.95rem}
+.case:nth-child(1) .case-head{background:var(--pine-700)}
+.case:nth-child(2) .case-head{background:var(--coral-600)}
+.case:nth-child(3) .case-head{background:var(--pine-600)}
+.case-body{padding:var(--sp-4) var(--sp-5);font-size:.84rem;color:var(--ink-600);line-height:1.65}
+.case-body b{color:var(--pine-700);display:block;margin:6px 0 2px;font-size:.8rem;letter-spacing:.06em}
+.case-body b:first-child{margin-top:0}
+.case img{width:100%;display:block;border-top:1px solid var(--line);background:var(--pine-950)}
+.agent-panel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-5);background:linear-gradient(140deg,var(--pine-800),var(--pine-950));border-radius:var(--r-lg);padding:var(--sp-8);color:#fff;margin-top:var(--sp-8)}
+.agent-panel h3{font-family:var(--font-serif);margin:0 0 4px;font-size:1.25rem}
+.agent-panel p{margin:0;color:rgba(255,255,255,.75);font-size:.88rem;max-width:52ch}
+.agent-panel .btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--coral-500);color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:650;font-size:.92rem;border-radius:var(--r-full);padding:12px 24px;transition:background .2s var(--ease),transform .2s var(--ease)}
+.agent-panel .btn:hover{background:var(--coral-600);transform:translateY(-2px)}
+/* ---------- 财务：计算器 + 折叠 ---------- */
+.fin-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--sp-5);align-items:start}
+.fin-cards{display:flex;flex-direction:column;gap:var(--sp-4)}
+.calc{background:linear-gradient(150deg,var(--pine-800),var(--pine-950));border-radius:var(--r-lg);padding:var(--sp-6);color:#fff;margin-top:var(--sp-5)}
+.calc .t{font-size:.76rem;font-weight:700;letter-spacing:.12em;color:var(--pine-200);text-transform:uppercase;margin:0 0 var(--sp-4)}
+.calc .row{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap}
+.calc .yrs{display:flex;gap:6px}
+.calc .yrs button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:var(--r-full);padding:5px 14px;font-size:.8rem;cursor:pointer;font-family:inherit;font-weight:600}
+.calc .yrs button.on{background:var(--coral-500);border-color:var(--coral-500)}
+.calc input[type=range]{flex:1;min-width:160px;accent-color:var(--coral-500)}
+.calc .out{font-family:var(--font-serif);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;color:#fff;margin-top:var(--sp-4)}
+.calc .out small{font-size:.45em;font-weight:600;color:var(--pine-200);margin-left:4px}
+.calc .f{color:rgba(255,255,255,.65);font-size:.76rem;margin-top:6px}
+.acc{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);margin-top:var(--sp-4);overflow:hidden}
+.acc>button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.9rem;color:var(--pine-800);padding:var(--sp-4) var(--sp-5);text-align:left}
+.acc>button::after{content:"＋";margin-left:auto;color:var(--coral-600);font-weight:700}
+.acc.open>button::after{content:"－"}
+.acc .body{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+.acc.open .body{max-height:0}
+.acc .body-in{padding:0 var(--sp-5) var(--sp-5);font-size:.86rem;color:var(--ink-600)}
+.acc .body-in ul{margin:0;padding-left:18px}
+.acc .body-in li{margin:4px 0}
+/* ---------- 团队资本 ---------- */
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5)}
+.usebar{display:flex;height:26px;border-radius:var(--r-full);overflow:hidden;margin:var(--sp-4) 0 8px}
+.usebar i{transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) .2s}
+.grow.in .usebar i{transform:scaleX(1)}
+.usebar i:nth-child(1){background:var(--pine-700);flex:40}
+.usebar i:nth-child(2){background:var(--coral-500);flex:35}
+.usebar i:nth-child(3){background:var(--pine-500);flex:15}
+.usebar i:nth-child(4){background:var(--gold-500);flex:10}
+.uselegend{display:flex;gap:var(--sp-4);flex-wrap:wrap;font-size:.76rem;color:var(--ink-600)}
+.uselegend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.uselegend span:nth-child(1)::before{background:var(--pine-700)}
+.uselegend span:nth-child(2)::before{background:var(--coral-500)}
+.uselegend span:nth-child(3)::before{background:var(--pine-500)}
+.uselegend span:nth-child(4)::before{background:var(--gold-500)}
+/* ---------- 风险热力矩阵 ---------- */
+.heat-wrap{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-5);align-items:start;margin-bottom:var(--sp-6)}
+.heat{display:grid;grid-template-columns:repeat(5,52px);grid-auto-rows:52px;gap:5px}
+.heat i{border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--ink-500);background:var(--pine-050);border:1px solid var(--line);position:relative;cursor:default}
+.heat i.mid{background:var(--gold-100);color:#8A6D1F}
+.heat i.hi{background:var(--coral-100);color:var(--coral-600)}
+.heat i.dot::after{content:attr(data-n);position:absolute;inset:6px;border-radius:50%;background:var(--pine-800);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem}
+.heat-axis{font-size:.72rem;color:var(--ink-500);display:flex;flex-direction:column;justify-content:space-around;height:280px}
+.heat-note{font-size:.8rem;color:var(--ink-600);max-width:46ch}
+.end-cta{background:linear-gradient(140deg,var(--pine-800),var(--pine-950));border-radius:var(--r-xl);padding:var(--sp-16) var(--sp-8);text-align:center;color:#fff}
+.end-cta h2{font-family:var(--font-serif);font-size:clamp(1.6rem,3.4vw,2.6rem);margin:0 0 var(--sp-4);font-weight:600}
+.end-cta p{color:rgba(255,255,255,.75);margin:0 0 var(--sp-8)}
+.end-cta .hero-cta{justify-content:center}
+.fab{position:fixed;right:26px;bottom:26px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:var(--pine-700);color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:650;font-size:.9rem;border-radius:var(--r-full);padding:13px 22px;box-shadow:0 16px 36px -14px rgba(7,31,27,.6);transition:background .2s var(--ease),transform .2s var(--ease)}
+.fab:hover{background:var(--pine-600);transform:translateY(-2px)}
+.drawer-mask{position:fixed;inset:0;z-index:70;background:rgba(7,20,17,.45);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(1200px,96vw);background:var(--bg);box-shadow:-20px 0 60px rgba(7,31,27,.3);transform:translateX(102%);transition:transform .3s var(--ease);display:flex;flex-direction:column}
+body.agent-open .drawer-mask{opacity:1;pointer-events:auto}
+body.agent-open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line);background:var(--surface)}
+.drawer-head b{font-size:.98rem}
+.drawer-head small{color:var(--ink-500);font-size:.74rem;display:block}
+.drawer-close{margin-left:auto;border:0;background:none;cursor:pointer;color:var(--ink-500);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.drawer-close:hover{background:var(--cream-100);color:var(--ink-900)}
+.drawer-body{flex:1;overflow:auto;position:relative}
+.drawer-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drawer-ext{position:absolute;right:14px;bottom:14px;z-index:6;background:var(--pine-700);color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(7,31,27,.35)}
+/* ---------- 答辩深挖模态 ---------- */
+#deepMask{position:fixed;inset:0;z-index:90;background:rgba(7,20,17,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+#deep{position:fixed;z-index:91;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);width:min(760px,92vw);max-height:82vh;overflow:auto;background:var(--surface);border-radius:var(--r-lg);box-shadow:0 30px 80px rgba(7,31,27,.35);padding:var(--sp-8);opacity:0;pointer-events:none;transition:all .28s var(--ease)}
+body.deep-open #deepMask{opacity:1;pointer-events:auto}
+body.deep-open #deep{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+#deep h3{font-family:var(--font-serif);margin:0 0 var(--sp-4);font-size:1.3rem;color:var(--pine-800)}
+#deep h4{margin:var(--sp-5) 0 6px;font-size:.9rem;color:var(--coral-600)}
+#deep ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--ink-600)}
+#deep li{margin:5px 0}
+#deep .src{font-size:.76rem;color:var(--ink-500);margin-top:var(--sp-4)}
+#deep .src a{color:var(--pine-600)}
+#deepClose{position:absolute;right:14px;top:14px;border:0;background:var(--cream-100);color:var(--ink-600);width:32px;height:32px;border-radius:8px;cursor:pointer}
+/* ---------- v4.6 细节纪律 ---------- */
+:focus-visible{outline:2px solid var(--coral-500);outline-offset:2px;border-radius:4px}
+.sum-grid{grid-template-columns:repeat(6,1fr)}
+.sum-card:nth-child(1),.sum-card:nth-child(2){grid-column:span 3}
+.sum-card:nth-child(n+3){grid-column:span 2}
+.sum-card:nth-child(6){grid-column:span 6;display:flex;align-items:baseline;gap:14px}
+.sum-card:nth-child(6) h3{margin:0;white-space:nowrap}
+.sum-card:nth-child(6) p{margin:0}
+@media(max-width:980px){.sum-grid{grid-template-columns:1fr 1fr}.sum-card:nth-child(1),.sum-card:nth-child(2),.sum-card:nth-child(n+3){grid-column:span 1}.sum-card:nth-child(6){grid-column:span 2;display:block}.sum-card:nth-child(6) h3{margin:0 0 6px;white-space:normal}}
+.stepdots{display:flex;gap:8px;margin:10px 0 14px}
+.stepdots i{width:26px;height:4px;border-radius:2px;background:var(--ink-200);transition:background .3s var(--ease)}
+.stepdots i.on{background:var(--coral-500)}
+.chain rect{animation:nodeglow 3.6s var(--ease) infinite}
+.chain rect:nth-of-type(2){animation-delay:1.2s}
+.chain rect:nth-of-type(3){animation-delay:2.4s}
+@keyframes nodeglow{0%,100%{stroke:#BFDCCB}50%{stroke:#CE5738}}
+.zoomable{cursor:zoom-in;transition:box-shadow .25s var(--ease)}
+.zoomable:hover{box-shadow:0 0 0 2px var(--pine-200),0 0 24px rgba(46,125,91,.35)}
+#zoomMask{position:fixed;inset:0;z-index:95;background:rgba(7,20,17,.82);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;align-items:center;justify-content:center;padding:4vh 4vw}
+body.zoom-open #zoomMask{opacity:1;pointer-events:auto}
+#zoomMask img{max-width:100%;max-height:88vh;border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+#zoomMask .hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.78rem}
+.mock-table tr.flash td{background:var(--coral-100)!important;transition:background .4s}
+.calc .delta{color:var(--pine-200);font-size:.78rem;margin-top:4px}
+#deep .src a{display:block;margin:3px 0;word-break:break-all}
+/* ---------- 演讲模式 ---------- */
+#pbar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:none;align-items:center;gap:12px;padding:10px clamp(16px,4vw,40px);background:rgba(251,248,241,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+#pbar button{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-700);border-radius:8px;padding:6px 14px;font-size:.82rem;cursor:pointer;font-family:inherit;font-weight:600}
+#pbar button:hover{border-color:var(--pine-500);color:var(--pine-700)}
+#pg{color:var(--ink-500);font-size:.82rem;min-width:64px;text-align:center}
+#pdots{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+#pdots i{width:7px;height:7px;border-radius:50%;background:var(--ink-200);cursor:pointer}
+#pdots i.on{background:var(--coral-500)}
+body.present{overflow:hidden}
+body.present .topbar,body.present footer,body.present .fab,body.present .crumb,body.present #rail,body.present #scrollprog,body.present .scrollcue{display:none}
+body.present .psec{position:fixed;inset:0;overflow:hidden;display:none;padding:36px clamp(24px,5vw,80px) 64px;margin:0;background:var(--bg);border:0}
+body.present .psec.on{display:flex;align-items:center;justify-content:center}
+body.present .psec .wrap{max-width:1280px;flex:0 0 auto;width:100%;margin:0;transform-origin:center center}
+body.present .show-hero .wrap{padding-top:10px;padding-bottom:10px}
+body.present #pbar{display:flex}
+body.present .reveal{opacity:1;transform:none}
+body.present .stepcard{opacity:1;border-left-color:var(--coral-500);transform:none}
+body.present .scrolly-left{position:static}
+body.present .show-hero .wrap{grid-template-columns:1.15fr .85fr}
+@media(max-width:980px){.sum-grid,.case-grid{grid-template-columns:1fr 1fr}.cmp-grid,.fin-grid,.team-grid,.sol-grid,.scrolly{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.bento{grid-template-columns:1fr 1fr}.bcard.hero-n,.bcard.s2,.bcard.s3,.bcard.s6{grid-column:span 2}.show-hero .wrap{grid-template-columns:1fr}.scrolly-left{position:static}.heat-wrap{grid-template-columns:1fr}}
+@media(max-width:620px){.sum-grid,.case-grid,.bento{grid-template-columns:1fr}.sum-card{grid-column:span 1!important;display:block}.sum-card:nth-child(6) h3{margin:0 0 6px;white-space:normal}.bcard.hero-n,.bcard.s2,.bcard.s3,.bcard.s6{grid-column:span 1}.heat{grid-template-columns:repeat(5,44px);grid-auto-rows:44px}}
+
+/* ---------- v7 · 演讲稿版式 ---------- */
+.chart-duo{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--sp-4);align-items:stretch}
+.chart-duo .chart-box{display:flex;flex-direction:column;justify-content:center}
+.donut-fg{transition:stroke-dashoffset 1.3s var(--ease) .25s}
+.grow.in .donut-fg{stroke-dashoffset:0}
+.val-grid.duo{grid-template-columns:1fr 1fr}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);margin-top:var(--sp-4)}
+.pain-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-6);text-align:center;transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+.pain-card:hover{border-color:var(--coral-400);box-shadow:var(--sh-2);transform:translateY(-3px)}
+.pain-card .pico{display:inline-flex;width:52px;height:52px;color:var(--pine-700);margin-bottom:10px}
+.pain-card .pico svg{width:100%;height:100%}
+.pain-card h3{font-family:var(--font-serif);font-size:1.3rem;margin:0 0 6px;color:var(--pine-800)}
+.pain-card p{margin:0;font-size:.86rem;color:var(--ink-600);line-height:1.6}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.chip-row span{font-size:.78rem;font-weight:700;background:var(--pine-050);border:1px solid var(--pine-200);color:var(--pine-700);border-radius:999px;padding:4px 12px}
+.demo-duo{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--sp-4);margin-top:var(--sp-5);align-items:stretch}
+.demo-video{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3);display:flex;flex-direction:column}
+.demo-video video{width:100%;border-radius:var(--r-sm);background:#000;flex:1;min-height:0}
+.cmp-table tbody tr{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.cmp-table.in tbody tr{opacity:1;transform:none}
+.cmp-table.in tbody tr:nth-child(2){transition-delay:.12s}
+.cmp-table.in tbody tr:nth-child(3){transition-delay:.24s}
+.cmp-table.in tbody tr:nth-child(4){transition-delay:.36s}
+.cmp-table.in tbody tr:nth-child(5){transition-delay:.48s}
+.team-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3)}
+.team-chips span{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;font-size:.8rem;color:var(--ink-600);line-height:1.55}
+.team-chips b{display:block;color:var(--pine-800);font-size:.9rem;margin-bottom:2px}
+@media(max-width:980px){.chart-duo,.demo-duo{grid-template-columns:1fr}.pain-grid{grid-template-columns:1fr}.team-chips{grid-template-columns:1fr 1fr}.val-grid.duo{grid-template-columns:1fr}}
+body.present .chart-duo svg{max-height:24vh}
+body.present .demo-duo video,body.present .demo-duo img{max-height:34vh;object-fit:contain}
+body.present .case img{max-height:24vh;object-fit:contain}
+body.present .live-frame{height:44vh}
+body.present .pain-card{padding:14px 16px}
+body.present .bento{gap:10px}
+
+.grow circle.pt{opacity:0;transition:opacity .5s var(--ease) 1s}
+.grow.in circle.pt{opacity:1}
+body.present .chart-duo{gap:10px}
+body.present .chart-duo svg{max-height:24vh}
+
+body.present .grow rect.bar{transform:scaleY(1);transition:none}
+body.present .grow polyline{stroke-dashoffset:0;transition:none}
+body.present .grow circle.pt{opacity:1;transition:none}
+body.present .donut-fg{stroke-dashoffset:0;transition:none}
+
+/* ---------- v8.5 · 真实页面直嵌 ---------- */
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin:var(--sp-4) 0 0}
+.stage-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--cream-050);flex-wrap:wrap}
+.stage-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.stage-tabs button{border:1px solid var(--line);background:#fff;color:var(--ink-700);border-radius:999px;padding:6px 14px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s var(--ease)}
+.stage-tabs button.on{background:var(--pine-700);border-color:var(--pine-700);color:#fff}
+.stage-open{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--pine-700);text-decoration:none;white-space:nowrap}
+.stage-frame{display:block;width:100%;height:min(54vh,560px);border:0;background:#fff}
+.stage-tip{margin:8px 0 0;font-size:.78rem;color:var(--ink-500)}
+body.present .stage-frame{height:50vh}
+</style>
+</head>
+<body>
+<div id="scrollprog"></div>
+<nav id="rail" aria-label="章节导轨"></nav>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="InboundGo_总门户.html#/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V12C6 7.5 8.5 4.5 12 4.5C15.5 4.5 18 7.5 18 12V20" stroke-width="2.4"/><path d="M8.5 14L11 16.5L15 11" stroke="#CE5738" stroke-width="2.4"/></svg></span>
+      InboundGo<small>来华入境通</small>
+    </a>
+    <nav class="nav">
+      <a href="InboundGo_总门户.html#/">首页</a>
+      <a href="InboundGo_总门户.html#/students">留学生</a>
+      <a href="InboundGo_商务客.html">商务客</a>
+      <a href="InboundGo_游客.html">游客</a>
+      <a href="#top" class="on">关于我们</a>
+    </nav>
+    <button class="btn-ai" onclick="AgentUI.open()">问 AI 助手</button>
+  </div>
+</header>
+
+<div class="crumb wrap"><a href="InboundGo_总门户.html#/">首页</a> / 关于我们</div>
+
+<!-- ===== 封面 ===== -->
+<section class="show-hero psec" id="top" data-t="封面">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow reveal">2026 珠海“科创杯”OPC 孵化行业赛 · 决赛路演</p>
+      <h1 class="reveal">入境那些事，<br>跟着做就行。</h1>
+      <p class="sub reveal">InboundGo · 来华入境通 —— 在异国他乡值得信赖的随身向导</p>
+      <div class="hero-cta reveal">
+        <button class="btn-p" onclick="Present.enter()">进入演讲模式</button>
+        <button class="btn-s" onclick="AgentUI.open()">问 AI 助手</button>
+        <a class="btn-s" href="InboundGo_总门户.html#/">返回总门户</a>
+      </div>
+      <div class="hero-kpis reveal">
+        <div><b>3517<small>万</small></b><span>2025 入境外国游客 · +30.6%</span></div>
+        <div><b>66.6<small>万</small></b><span>2026 两届广交会外商</span></div>
+        <div><b>38<small>万</small></b><span>在华国际学生 · 191 国</span></div>
+      </div>
+    </div>
+    <div class="flowcard reveal">
+      <p class="t">输入身份、城市、签证状态，生成你的办事清单</p>
+      <svg class="flow" viewBox="0 0 360 240" role="img" aria-label="身份城市签证生成任务线并销项留痕">
+        <g font-size="11" font-weight="600">
+          <rect x="8" y="18" width="86" height="34" rx="10" fill="#F0F6F1" stroke="#BFDCCB"/><text x="51" y="40" text-anchor="middle" fill="#14503F">身份</text>
+          <rect x="8" y="102" width="86" height="34" rx="10" fill="#F0F6F1" stroke="#BFDCCB"/><text x="51" y="124" text-anchor="middle" fill="#14503F">城市</text>
+          <rect x="8" y="186" width="86" height="34" rx="10" fill="#F0F6F1" stroke="#BFDCCB"/><text x="51" y="208" text-anchor="middle" fill="#14503F">签证状态</text>
+          <path class="link" d="M94 35 C 140 35 140 119 176 119" fill="none" stroke="#2E7D5B" stroke-width="2"/>
+          <path class="link" d="M94 119 L 176 119" fill="none" stroke="#2E7D5B" stroke-width="2"/>
+          <path class="link" d="M94 203 C 140 203 140 119 176 119" fill="none" stroke="#2E7D5B" stroke-width="2"/>
+          <circle class="node" cx="188" cy="119" r="14" fill="#14503F"/>
+          <text x="188" y="123" text-anchor="middle" fill="#fff" font-size="10">拆解</text>
+          <path class="link" d="M202 119 L 246 119" fill="none" stroke="#CE5738" stroke-width="2.4"/>
+          <rect x="248" y="86" width="104" height="66" rx="12" fill="#FBE9E2" stroke="#EB9A81"/>
+          <text x="300" y="112" text-anchor="middle" fill="#CE5738">任务线</text>
+          <text x="300" y="132" text-anchor="middle" fill="#CE5738" font-size="9">提醒 · 销项 · 留痕</text>
+        </g>
+      </svg>
+      <div class="flow-ends">
+        <span><i style="background:var(--pine-600)"></i>用户端 · 全程陪伴</span>
+        <span><i style="background:var(--pine-500)"></i>机构端 · 产出交付</span>
+        <span><i style="background:var(--coral-500)"></i>智能体 · 带来源回答</span>
+      </div>
+    </div>
+    <nav class="hero-nav reveal" aria-label="本页导览">
+      <a href="#" onclick="Jump.sec(1);return false">01 市场</a>
+      <a href="#" onclick="Jump.sec(2);return false">02 困境</a>
+      <a href="#" onclick="Jump.sec(3);return false">03 方案</a>
+      <a href="#" onclick="Jump.sec(4);return false">04 案例</a>
+      <a href="#" onclick="Jump.sec(5);return false">05 实证</a>
+      <a href="#" onclick="Jump.sec(6);return false">06 商业</a>
+      <a href="#" onclick="Jump.sec(7);return false">07 路径</a>
+      <a href="#" onclick="Jump.sec(8);return false">08 备查</a>
+      <a href="#" onclick="Jump.sec(9);return false">09 结尾</a>
+    </nav>
+  </div>
+  <div class="scrollcue">SCROLL ↓</div>
+</section>
+
+<!-- ===== 01 市场数据 ===== -->
+<section class="section alt psec" data-t="市场数据">
+  <div class="wrap">
+    <div class="sec-head reveal">01 · Market <button class="deep-btn" onclick="Deep.open('market')">答辩深挖 ↗</button> <button class="deep-btn" onclick="Deep.open('fit')">深挖 · 自由行趋势 ↗</button></div>
+    <h2 class="sec-title reveal">三类客群，同时变多</h2>
+    <div class="chart-duo">
+      <div class="chart-box grow reveal">
+        <svg viewBox="0 0 460 262" role="img" aria-label="入境外国游客：2019年3188万、2023年1378万、2024年2694万、2025年3517万，2025已超疫情前">
+          <g stroke="#E9E2D2" stroke-width="1"><line x1="40" y1="70" x2="440" y2="70"/><line x1="40" y1="140" x2="440" y2="140"/><line x1="40" y1="210" x2="440" y2="210"/></g>
+          <line x1="40" y1="59.5" x2="440" y2="59.5" stroke="#C2A14E" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <text x="250" y="52" text-anchor="middle" font-size="10" font-weight="600" fill="#8A6D1F">虚线：2019 年 = 3188万</text>
+          <polyline points="60,59.5 180,144.9 300,82.8 420,43.9" fill="none" stroke="#1B5E47" stroke-width="3"/>
+          <circle class="pt" cx="60" cy="59.5" r="5" fill="#C2A14E"/><circle class="pt" cx="180" cy="144.9" r="5" fill="#1B5E47"/><circle class="pt" cx="300" cy="82.8" r="5" fill="#1B5E47"/><circle class="pt" cx="420" cy="43.9" r="6" fill="#CE5738"/>
+          <text x="60" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="#8A6D1F">3188</text>
+          <text x="180" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#161D1A">1378</text>
+          <text x="300" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#161D1A">2694</text>
+          <text x="420" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#CE5738">3517</text>
+          <text x="60" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#41504A">2019</text>
+          <text x="180" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#41504A">2023</text>
+          <text x="300" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#41504A">2024</text>
+          <text x="420" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#CE5738">2025</text>
+          <text x="240" y="254" text-anchor="middle" font-size="10" fill="#8C9A92">单位：万人次 · 2020—2022 为疫情低谷，未列示</text>
+        </svg>
+        <div class="t">入境外国游客（万人次）</div>
+        
+      </div>
+      <div class="chart-box grow reveal">
+        <svg viewBox="0 0 220 220" role="img" aria-label="自由行与定制游约七成，跟团约三成">
+          <circle cx="110" cy="110" r="70" fill="none" stroke="#FBE9E2" stroke-width="26"/>
+          <circle class="donut-fg" cx="110" cy="110" r="70" fill="none" stroke="#1B5E47" stroke-width="26" stroke-linecap="round" stroke-dasharray="307.9 439.8" stroke-dashoffset="307.9" transform="rotate(-90 110 110)"/>
+          <text x="110" y="104" text-anchor="middle" font-size="30" font-weight="700" fill="#0F3A2F">≈70%</text>
+          <text x="110" y="128" text-anchor="middle" font-size="11" fill="#6C7B74">自由行 · 定制游</text>
+        </svg>
+        <div class="t">自由行 / 跟团占比（行业估算）</div>
+        <p class="figcap">行业估算 · 财新周刊 2026-05</p>
+      </div>
+    </div>
+    <div class="chart-duo" style="margin-top:14px">
+      <div class="chart-box grow reveal">
+        <svg viewBox="0 0 460 252" role="img" aria-label="广交会历届境外采购商：137届28.89万、138届31万、139届31.4万、140届35.2万">
+          <g stroke="#E9E2D2"><line x1="40" y1="60" x2="440" y2="60"/><line x1="40" y1="130" x2="440" y2="130"/><line x1="40" y1="200" x2="440" y2="200"/></g>
+          <rect class="bar" x="34" y="71.6" width="52" height="128.4" rx="4" fill="#BFDCCB"/>
+          <rect class="bar" x="154" y="62.2" width="52" height="137.8" rx="4" fill="#9CC6B2"/>
+          <rect class="bar" x="274" y="60.4" width="52" height="139.6" rx="4" fill="#2E7D5B"/>
+          <rect class="bar" x="394" y="43.6" width="52" height="156.4" rx="4" fill="#CE5738"/>
+          <g font-size="12" font-weight="700" fill="#161D1A" text-anchor="middle"><text x="60" y="63">28.89</text><text x="180" y="54">31.0</text><text x="300" y="52">31.4</text><text x="420" y="35" fill="#CE5738">35.2</text></g>
+          <g font-size="10" fill="#6C7B74" text-anchor="middle"><text x="60" y="218">137届</text><text x="180" y="218">138届</text><text x="300" y="218">139届</text><text x="420" y="218">140届</text></g>
+          <text x="240" y="240" text-anchor="middle" font-size="10" fill="#8C9A92">广交会境外采购商（万人）· 137—140 届 · 2025春→2026秋</text>
+        </svg>
+        <div class="t">广交会境外采购商（万人）</div>
+      </div>
+      <div class="chart-box grow reveal">
+        <svg viewBox="0 0 460 252" role="img" aria-label="入境外国游客 2024 反推 2693 万、2025 年 3517 万、2030 目标 1.9 亿">
+          <g stroke="#E9E2D2"><line x1="40" y1="60" x2="440" y2="60"/><line x1="40" y1="130" x2="440" y2="130"/><line x1="40" y1="200" x2="440" y2="200"/></g>
+          <rect class="bar" x="66" y="176" width="64" height="24" rx="4" fill="#BFDCCB"/>
+          <rect class="bar" x="196" y="168" width="64" height="32" rx="4" fill="#1B5E47"/>
+          <rect class="bar" x="326" y="30" width="64" height="170" rx="4" fill="#CE5738"/>
+          <g font-size="13" font-weight="700" fill="#161D1A" text-anchor="middle"><text x="98" y="168">2694万</text><text x="228" y="160">3517万</text><text x="358" y="22" fill="#CE5738">1.9亿</text></g>
+          <g font-size="10" fill="#6C7B74" text-anchor="middle"><text x="98" y="218">2024</text><text x="228" y="218">2025 · +30.6%</text><text x="358" y="218">2030 · 文旅部目标</text></g>
+          <text x="228" y="240" text-anchor="middle" font-size="10" fill="#8C9A92">单位：万人次 · 2030 为文旅部目标</text>
+        </svg>
+        <div class="t">2030 目标（文旅部）</div>
+      </div>
+    </div>
+    <div class="bento" style="margin-top:16px">
+      <div class="bcard s2 coral grow reveal">
+        <p class="lab">广交会 · 2026 两届</p>
+        <div class="big"><span data-count="66.6" data-dec="1">0</span><small>万外商</small></div>
+        <div class="minibars"><i style="height:89%"></i><i style="height:100%"></i></div>
+        <div class="minibars-l"><span>139 届 31.4</span><span>140 届 35.2</span></div>
+      </div>
+      <div class="bcard s2 grow reveal">
+        <p class="lab">在华国际学生</p>
+        <div class="big"><span data-count="38" data-dec="0">0</span><small>万</small></div>
+        <p class="d">来自 191 个国家和地区 · 留学目的地国</p>
+      </div>
+      <div class="bcard s2 grow reveal">
+        <p class="lab">美国青少年来华交流</p>
+        <div class="big"><span data-count="10" data-dec="0">0</span><small>万+ · 受邀</small></div>
+        <p class="d">2026-09 中方邀请 · 来华交流热潮</p>
+      </div>
+    </div>
+    <p class="reveal" style="font-size:.76rem;color:var(--ink-500);margin:10px 0 0">来源：文化和旅游部历年统计公报（2019/2023/2024/2025 外国游客入境）、2030 目标；中国对外贸易中心／广交会（137—140 届通报）；教育部（2024—2025 学年）；财新周刊（自由行估算）。折线为文旅部同一口径；2020—2022 疫情低谷未列。</p>
+  </div>
+</section>
+
+<!-- ===== 02 三大困境 ===== -->
+<section class="section psec" data-t="三大困境">
+  <div class="wrap">
+    <div class="sec-head reveal">02 · Problems <button class="deep-btn" onclick="Deep.open('pain')">答辩深挖 ↗</button></div>
+    <h2 class="sec-title reveal">搜不到 · 看不懂 · 不会用</h2>
+    <div class="val-grid duo reveal">
+      <div class="val-card"><b>跟团游 · 有人办</b><span>旅行社、导游、地陪、翻译兜底，客人不碰手续。</span></div>
+      <div class="val-card"><b>自由行 · 自己摸</b><span>窗口、绑卡、电话卡、交通全靠自己，信息散在几十个官网。</span></div>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8.6 8.6c.4-1 1.4-1.6 2.4-1.3 1 .3 1.6 1.3 1.3 2.3-.3 1-1.3 1.4-1.8 2.1" stroke="#CE5738"/><circle cx="10.4" cy="14" r=".6" fill="#CE5738" stroke="none"/></svg></span>
+        <h3>搜不到</h3>
+        
+      </div>
+      <div class="pain-card reveal">
+        <span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M7.5 3v2M5 9c1.5 3 4 5.5 7 7"/><path d="M9 5c-1 4-3.5 7-6 9"/><path d="M13 21l4.5-10L22 21M14.6 17.6h5.8" stroke="#CE5738"/></svg></span>
+        <h3>看不懂</h3>
+        
+      </div>
+      <div class="pain-card reveal">
+        <span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 10.5h6M9 13.5h3.5" stroke="#CE5738"/></svg></span>
+        <h3>不会用</h3>
+        
+      </div>
+    </div>
+    <p class="takeaway reveal">解决不好，影响的是旅游、商贸、教育行业的高质量发展。</p>
+  </div>
+</section>
+
+<!-- ===== 03 双端方案 ===== -->
+<section class="section alt psec" data-t="双端方案">
+  <div class="wrap">
+    <div class="sec-head reveal">03 · Solution <button class="deep-btn" onclick="Deep.open('policy')">答辩深挖 · 政策库 ↗</button></div>
+    <h2 class="sec-title reveal">一套知识库，两个端</h2>
+    <div class="basebar reveal">
+      <div><div class="k">底座</div><div class="v">可溯源行业知识库</div></div>
+      <div class="d">32 件必办事 × 六字段 · 5 部门官方文件 · 双人复核 · 逐条标核对日期 · 政策变动 48h 更新</div>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card reveal">
+        <div class="who">用户端 · 全程陪伴</div>
+        <h3>落地就知道下一步</h3>
+        <div class="chip-row"><span>行业知识库</span><span>提示词指引</span><span>待办清单</span></div>
+        
+      </div>
+      <div class="sol-card reveal">
+        <div class="who">机构端 · 降本增效</div>
+        <h3>生成能直接发的文件</h3>
+        <div class="chip-row"><span>行业知识库</span><span>产出交付</span><span>后台管理</span></div>
+        
+      </div>
+    </div>
+    <div class="stage reveal">
+      <div class="stage-bar">
+        <div class="stage-tabs" id="tabs3">
+          <button class="on" data-src="InboundGo_游客.html?embed=1#/client">游客 · 客户端</button>
+          <button data-src="InboundGo_游客.html?embed=1#/org">游客 · 机构端</button>
+          <button data-src="InboundGo_商务客.html?embed=1#/client">商务客 · 客户端</button>
+          <button data-src="edu/student.html">留学生 · 教育端</button>
+        </div>
+        <a class="stage-open" id="stageOpen" href="InboundGo_游客.html#/client" target="_blank" rel="noopener">全屏打开 ↗</a>
+      </div>
+      <iframe class="stage-frame" id="live3" src="InboundGo_游客.html?embed=1#/client" title="InboundGo 真实页面操作演示"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 同题案例 ===== -->
+<section class="section psec" data-t="同题案例">
+  <div class="wrap">
+    <div class="sec-head reveal">04 · Case Study <button class="deep-btn" onclick="Deep.open('cases')">答辩深挖 · 实测口径 ↗</button></div>
+    <h2 class="sec-title reveal">同一个问题，两种解答</h2>
+    <p class="sec-lead reveal">实测 2026-11-27 · 《中山大学珠海校区 · 泰国留学生报到指南》2026 秋季 · 要求可直接下发、每条注明依据与核对日期</p>
+    <table class="mock-table grow reveal cmp-table">
+      <thead><tr><th style="width:18%">比什么</th><th style="width:38%">通用大模型</th><th>InboundGo</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">报到日期</td><td>停在 2026-09-03 · 已过期</td><td class="hl us">按当季核对 · 每条标核对日期</td></tr>
+        <tr><td class="hl">依据来源</td><td>11 个网页 · 未逐条核验</td><td class="hl us">十余次官方源 · 移民局 / 12367 / 珠海公安</td></tr>
+        <tr><td class="hl">用时</td><td>一次生成</td><td class="hl us">4 分 08 秒 · 含联网核验</td></tr>
+        <tr><td class="hl">交付物</td><td>约 3500 字长文</td><td class="hl us">中英双语文档 · T-90 → T+30 时间轴</td></tr>
+        <tr><td class="hl">查不实的</td><td>混在正文里</td><td class="hl us">5 项单列待核实 · 附核实电话</td></tr>
+      </tbody>
+    </table>
+    <p class="takeaway reveal">它给一段能读的话，我们给一份能发、能核、能改的文件。</p>
+    <div class="demo-duo">
+      <div class="demo-video reveal">
+        <video controls preload="metadata" poster="assets/demo/实测对话_poster.jpg" src="assets/demo/实测对话_56s.mp4"></video>
+        <p class="figcap">真实操作录屏 56 秒 · 学生端 → 智能体 · 不加速、不摆拍</p>
+      </div>
+      <div class="cmp-fig reveal"><img class="zoomable" src="assets/demo/cmp_gif169.gif" alt="飞猪帮帮与InboundGo同屏对比" onclick="Zoom.open(this.src)"><p class="figcap">左：飞猪帮帮公开报道界面；右：InboundGo 任务线 · 点击放大</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 三客群实证 ===== -->
+<section class="section alt psec" data-t="三客群实证">
+  <div class="wrap">
+    <div class="sec-head reveal">05 · Live Demo</div>
+    <h2 class="sec-title reveal">不讲故事，直接操作</h2>
+    <div class="tabs reveal" id="tabs6">
+      <button class="on" data-src="InboundGo_总门户.html">总门户</button>
+      <button data-src="InboundGo_商务客.html#/client">商务客 · 用户端</button>
+      <button data-src="InboundGo_商务客.html#/org">商务客 · 机构端</button>
+      <button data-src="InboundGo_游客.html#/client">游客 · 用户端</button>
+      <a href="InboundGo_总门户.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
+    </div>
+    <div class="live-frame reveal"><iframe id="live6" src="InboundGo_总门户.html" title="InboundGo 真实网页演示"></iframe></div>
+    <div class="case-grid">
+      <div class="case reveal"><div class="case-head">商务客 · M 签证与广交会</div><img class="zoomable" src="assets/demo/biz_gif169.gif" alt="商务客智能体回答全文" onclick="Zoom.open(this.src)"><p class="figcap">行前一张清单 · 按截止时间提醒销项</p></div>
+      <div class="case reveal"><div class="case-head">游客 · 免签与落地时间轴</div><img class="zoomable" src="assets/demo/tour_gif169.gif" alt="游客智能体回答全文" onclick="Zoom.open(this.src)"><p class="figcap">逐条附使领馆 / 移民局来源与核对日期</p></div>
+      <div class="case reveal"><div class="case-head">留学生 · 属地居留许可</div><img class="zoomable" src="assets/demo/uni_gif169.gif" alt="留学生智能体回答全文" onclick="Zoom.open(this.src)"><p class="figcap">中大珠海校区归珠海受理 · 非广州</p></div>
+    </div>
+    <div class="agent-panel reveal">
+      <div><h3>智能体现场问答</h3><p>运行中的入境助手：现场输入问题，回答附官方来源与核对日期。需联网；断网场合用上方演示 GIF。</p></div>
+      <button class="btn" onclick="AgentUI.open()">打开智能体对话</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 商业模式 ===== -->
+<section class="section psec" data-t="商业模式">
+  <div class="wrap">
+    <div class="sec-head reveal">06 · Business <button class="deep-btn" onclick="Deep.open('finance')">答辩深挖 ↗</button> <button class="deep-btn" onclick="Deep.open('position')">深挖 · 竞争定位 ↗</button></div>
+    <h2 class="sec-title reveal">客户端引流，机构端付费</h2>
+    <div class="chain reveal"><b>钱从哪来</b><span>客户端 · 低价引流</span>→<span>机构端 · 年费 / 届费 / 门店费</span><em>用户端攒口碑与数据，机构端为降本增效买单。</em></div>
+    <table class="mock-table reveal">
+      <thead><tr><th style="width:24%">收入线</th><th style="width:30%">计费公式</th><th>定价假设（待试点验证）</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">高校 / 教育端年费</td><td>学校数 × 年费</td><td>3.98 万 / 校 / 年</td></tr>
+        <tr><td class="hl">展会届费</td><td>展会数 × 届费</td><td>5–30 万 / 届（按规模）</td></tr>
+        <tr><td class="hl">酒店 / 地接门店费</td><td>门店数 × 年费</td><td>1–3 万 / 店 / 年</td></tr>
+      </tbody>
+    </table>
+    <div class="fin-grid" style="margin-top:18px">
+      <div class="chart-box grow reveal"><svg viewBox="0 0 460 240" role="img" aria-label="三年收入柱状与客户数折线">
+        <g stroke="#DAD2BD"><line x1="40" y1="40" x2="440" y2="40"/><line x1="40" y1="90" x2="440" y2="90"/><line x1="40" y1="140" x2="440" y2="140"/><line x1="40" y1="190" x2="440" y2="190"/></g>
+        <g font-size="10" fill="#6C7B74"><text x="8" y="44">2000</text><text x="8" y="194">0</text></g>
+        <rect class="bar" x="80" y="186" width="52" height="4" fill="#1B5E47"/><text x="106" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#161D1A">85.9</text>
+        <rect class="bar" x="200" y="166" width="52" height="24" fill="#1B5E47"/><text x="226" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#161D1A">488.4</text>
+        <rect class="bar" x="320" y="97" width="52" height="93" fill="#1B5E47"/><text x="346" y="91" text-anchor="middle" font-size="10" font-weight="700" fill="#161D1A">1857.8</text>
+        <polyline points="106,184 226,167 346,112" fill="none" stroke="#CE5738" stroke-width="2.5"/>
+        <circle cx="106" cy="184" r="3.5" fill="#CE5738"/><circle cx="226" cy="167" r="3.5" fill="#CE5738"/><circle cx="346" cy="112" r="3.5" fill="#CE5738"/>
+        <g font-size="10" fill="#6C7B74"><text x="106" y="208" text-anchor="middle">Y1 · 10 家</text><text x="226" y="208" text-anchor="middle">Y2 · 46 家</text><text x="346" y="208" text-anchor="middle">Y3 · 156 家</text><text x="40" y="230">柱＝收入（万元，测算）；折线＝机构客户数（右轴 0–160）；毛利 78–84%。</text></g>
+      </svg><div class="t">三年收入 85.9 / 488.4 / 1857.8 万（测算）</div></div>
+      <div class="calc reveal" style="margin-top:0">
+        <p class="t">算一算 · 测算器（非业绩承诺）</p>
+        <div class="row">
+          <div class="yrs" id="calcYrs"><button class="on" data-y="0">Y1</button><button data-y="1">Y2</button><button data-y="2">Y3</button></div>
+          <input type="range" id="calcN" min="1" max="200" value="10" aria-label="机构客户数">
+          <span id="calcNLab" style="font-size:.84rem;color:var(--pine-200)">10 家机构</span>
+        </div>
+        <div class="out"><span id="calcOut">85.9</span><small>万元 / 年</small></div>
+        <p class="f" id="calcF">公式：10 家 × 8.59 万/家（客单价假设＝该年收入测算 ÷ 客户数测算）</p>
+        <p class="delta" id="calcD"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 发展路径 ===== -->
+<section class="section alt psec" data-t="发展路径">
+  <div class="wrap">
+    <div class="sec-head reveal">07 · Roadmap</div>
+    <h2 class="sec-title reveal">从校园，到展会，到企业</h2>
+    <div class="chain grow reveal" style="padding:18px">
+      <svg class="flow" viewBox="0 0 720 110" role="img" aria-label="高校留学生到展会客商到跨境服务企业">
+        <g font-size="13" font-weight="700">
+          <rect x="14" y="30" width="180" height="50" rx="14" fill="#F0F6F1" stroke="#BFDCCB"/><text x="104" y="52" text-anchor="middle" fill="#14503F">高校留学生</text><text x="104" y="70" text-anchor="middle" font-size="10" font-weight="500" fill="#6C7B74">现在 · 校园试点</text>
+          <path class="link" d="M194 55 L 268 55" stroke="#CE5738" stroke-width="2.4" fill="none"/>
+          <rect x="270" y="30" width="180" height="50" rx="14" fill="#F0F6F1" stroke="#BFDCCB"/><text x="360" y="52" text-anchor="middle" fill="#14503F">展会客商</text><text x="360" y="70" text-anchor="middle" font-size="10" font-weight="500" fill="#6C7B74">下一步 · 按届复制</text>
+          <path class="link" d="M450 55 L 524 55" stroke="#CE5738" stroke-width="2.4" fill="none"/>
+          <rect x="526" y="30" width="180" height="50" rx="14" fill="#FBE9E2" stroke="#EB9A81"/><text x="616" y="52" text-anchor="middle" fill="#CE5738">跨境服务企业</text><text x="616" y="70" text-anchor="middle" font-size="10" font-weight="500" fill="#6C7B74">远期 · 装进企业 SOP</text>
+        </g>
+      </svg>
+    </div>
+    <div class="sum-grid three">
+      <div class="sum-card reveal"><h3>高校留学生</h3><p>报到与居留是刚需，年费客户；第一批真实流程在中山大学校园里跑通。</p></div>
+      <div class="sum-card reveal"><h3>展会客商</h3><p>行程短、节点硬、材料多；同一套任务线按届复制到广交会等展会场景。</p></div>
+      <div class="sum-card reveal"><h3>跨境服务企业</h3><p>把办事流程装进企业 SOP 与台账，嵌入越深，替换越贵。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08 答辩备查 ===== -->
+<section class="section psec" data-t="答辩备查">
+  <div class="wrap">
+    <div class="sec-head reveal">08 · Appendix <button class="deep-btn" onclick="Deep.open('team')">团队深挖 ↗</button> <button class="deep-btn" onclick="Deep.open('risk')">风险深挖 ↗</button></div>
+    <h2 class="sec-title reveal">团队与风险，备查</h2>
+    <div class="team-chips reveal">
+      <span><b>龚宏旭</b>中大旅游管理硕士 · 会展本科 · Momenta 项目助理实习</span>
+      <span><b>旅游学院</b>场景与方法 · 校园即试验场</span>
+      <span><b>逸创社 Blue Hub</b>孵化 · 空间 · 算力</span>
+      <span><b>教师团队</b>政策分析与产业对接</span>
+    </div>
+    <div class="heat-wrap reveal" style="margin-top:20px">
+      <div style="display:flex;gap:10px">
+        <div class="heat-axis"><span>影响 5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+        <div>
+          <div class="heat" id="heat"></div>
+          <div style="display:flex;gap:5px;margin-top:5px;width:280px;font-size:.7rem;color:var(--ink-500)"><span style="flex:1;text-align:center">概率 1</span><span style="flex:1;text-align:center">2</span><span style="flex:1;text-align:center">3</span><span style="flex:1;text-align:center">4</span><span style="flex:1;text-align:center">5</span></div>
+        </div>
+      </div>
+      <p class="heat-note">圆点＝五类风险落位（悬停看名称，点击看对策）。<span class="pill doing">一级 20–25</span> <span class="pill gold">二级 10–19</span> <span class="pill done">三级 1–9</span>；合规与登记 5×4＝20，每周必过。不承诺签证结果、不出法律意见，持牌服务转合作机构。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 09 结尾 ===== -->
+<section class="section psec" data-t="结尾">
+  <div class="wrap">
+    <div class="end-cta reveal">
+      <h2>来华那些事，跟着做就行。</h2>
+      <p>让每一个落地中国的旅客都知道下一步该做什么；<br>让每一家涉外机构更高效、更快捷、更低成本地完成内容的交付。</p>
+      <div class="hero-cta">
+        <button class="btn-p" onclick="Present.enter()">进入演讲模式</button>
+        <button class="btn-s" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" onclick="AgentUI.open()">问 AI 助手</button>
+        <a class="btn-s" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" href="InboundGo_总门户.html#/">返回总门户</a>
+      </div>
+      <p style="margin:18px 0 0;font-size:.8rem;color:rgba(255,255,255,.6)">谢谢观看 · 龚宏旭 · 中山大学旅游学院</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>InboundGo · 来华入境通</span>
+    <span>口径：测算非业绩承诺；演示为产品界面；政策以官方最新来源为准</span>
+    <span>2026 珠海“科创杯”OPC 孵化行业赛 · 决赛</span>
+  </div>
+</footer>
+
+<button class="fab" onclick="AgentUI.open()">问 AI 助手</button>
+<div class="drawer-mask" onclick="AgentUI.close()"></div>
+<aside class="drawer">
+  <div class="drawer-head">
+    <div><b>InboundGo 入境助手</b></div>
+    <span id="agHint" style="display:none;font-size:.78rem;color:#1B5E47;background:#EAF4EE;border:1px solid #CFE3D9;padding:4px 10px;border-radius:999px"></span>
+    <button class="drawer-close" onclick="AgentUI.close()">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div id="zoomMask" onclick="Zoom.close()"><img id="zoomImg" src="" alt="放大查看"><span class="hint">点击任意处关闭 · Esc</span></div>
+<div id="deepMask" onclick="Deep.close()"></div>
+<div id="deep" role="dialog" aria-modal="true"><button id="deepClose" onclick="Deep.close()">✕</button><div id="deepBody"></div></div>
+
+<div id="pbar">
+  <button onclick="Present.prev()">← 上一页</button><span id="pg">1 / 10</span><button onclick="Present.next()">下一页 →</button>
+  <button onclick="Present.exit()">退出演讲 Esc</button>
+  <div id="pdots"></div>
+</div>
+
+<script>
+window.INBOUNDGO_AGENT_URL = "https://www.scnet.cn/ui/chatbot/agent/share?shareId=9e0188d0bac0464d8418b6314085a703&requestSource=Coder-AIHub";
+/* ---------- 滚动显现 + 数字滚动 ---------- */
+function initReveal(){
+  var els=document.querySelectorAll(".reveal,.grow");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);
+    e.target.querySelectorAll("[data-count]").forEach(countUp);
+    if(e.target.hasAttribute("data-count"))countUp(e.target);
+  }});},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+}
+function countUp(el){
+  if(el.dataset.done)return; el.dataset.done="1";
+  var target=parseFloat(el.getAttribute("data-count")), dec=parseInt(el.getAttribute("data-dec")||"0",10), t0=null;
+  function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1200); p=1-Math.pow(1-p,3);
+    el.textContent=(target*p).toFixed(dec); if(p<1)requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+initReveal();
+/* ---------- 顶部进度 + 左侧导轨 ---------- */
+var secs=[].slice.call(document.querySelectorAll(".psec"));
+var rail=document.getElementById("rail");
+secs.forEach(function(s,i){var a=document.createElement("a");a.href="#";a.setAttribute("data-t",s.getAttribute("data-t")||("第"+(i+1)+"屏"));a.onclick=function(ev){ev.preventDefault();s.scrollIntoView({behavior:"smooth"})};rail.appendChild(a);});
+function onScroll(){
+  var h=document.documentElement, p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  document.getElementById("scrollprog").style.width=(p*100)+"%";
+  var mid=h.scrollTop+innerHeight*.4, idx=0;
+  secs.forEach(function(s,i){if(s.offsetTop<=mid)idx=i});
+  rail.querySelectorAll("a").forEach(function(a,i){a.classList.toggle("on",i===idx)});
+}
+addEventListener("scroll",onScroll,{passive:true}); onScroll();
+/* ---------- 痛点卡片（v7 无步进卡，保留空守卫） ---------- */
+var stepCards=[].slice.call(document.querySelectorAll(".stepcard"));
+/* ---------- 风险热力矩阵 ---------- */
+(function(){
+  var risks=[{i:5,p:4,n:"合规与登记"},{i:4,p:3,n:"数据与幻觉"},{i:3,p:3,n:"市场需求"},{i:3,p:3,n:"运营质量"},{i:4,p:2,n:"流动性"}];
+  var heat=document.getElementById("heat");
+  for(var i=5;i>=1;i--){for(var p=1;p<=5;p++){
+    var s=i*p, cell=document.createElement("i");
+    cell.className=s>=20?"hi":(s>=10?"mid":"");
+    var hit=risks.filter(function(r){return r.i===i&&r.p===p});
+    if(hit.length){cell.classList.add("dot");cell.setAttribute("data-n",hit.length>1?hit.length:"●");cell.title=hit.map(function(r){return r.n}).join("、")+"　"+i+"×"+p+"＝"+s;}
+    else cell.title="影响"+i+"×概率"+p+"＝"+s;
+    heat.appendChild(cell);
+  }}
+})();
+/* ---------- 测算器 ---------- */
+var CALC=[{n:10,price:8.59},{n:46,price:10.62},{n:156,price:11.91}], cy=0;
+function calcRender(){
+  var n=parseInt(document.getElementById("calcN").value,10), c=CALC[cy];
+  document.getElementById("calcNLab").textContent=n+" 家机构";
+  document.getElementById("calcOut").textContent=(n*c.price).toFixed(1);
+  document.getElementById("calcF").textContent="公式："+n+" 家 × "+c.price+" 万/家（客单价假设＝该年收入测算 ÷ 客户数测算）";
+  var base=[85.9,488.4,1857.8][cy], v=n*c.price, d=v-base;
+  document.getElementById("calcD").textContent="对照该年基准测算 "+base+" 万："+(d>=0?"+":"")+d.toFixed(1)+" 万（"+(d>=0?"+":"")+(d/base*100).toFixed(0)+"%）";
+}
+document.getElementById("calcN").addEventListener("input",calcRender);
+document.getElementById("calcYrs").addEventListener("click",function(ev){
+  var b=ev.target.closest("button"); if(!b)return; cy=parseInt(b.getAttribute("data-y"),10);
+  this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.getElementById("calcN").value=CALC[cy].n; calcRender();
+});
+calcRender();
+/* ---------- v4.6：折叠自适应 / 放大 / 矩阵联动 ---------- */
+document.querySelectorAll(".acc>button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var body=this.parentNode.querySelector(".body");
+    body.style.maxHeight=this.parentNode.classList.contains("open")?body.scrollHeight+"px":"0";
+  });
+});
+window.Zoom={
+  open:function(src){document.getElementById("zoomImg").src=src;document.body.classList.add("zoom-open")},
+  close:function(){document.body.classList.remove("zoom-open")}
+};
+document.querySelectorAll("#heat i.dot").forEach(function(c){
+  c.style.cursor="pointer";
+  c.addEventListener("click",function(){Deep.open("risk")});
+});
+/* ---------- 答辩深挖 ---------- */
+var DEEP={
+ market:{t:"市场口径深挖",h:[["数字与来源",["2291.4 万人次：2026 上半年入境外国人，国家移民管理局发布。","66.6 万＝139 届 31.4 ＋ 140 届 35.2，两届相加未去重；广交会只是全国大型展会之一。","1.9 亿人次为 2030 入境旅游目标（文旅部口径，含港澳台），非现状。","38 万在华国际学生为教育端存量服务需求口径。"]],["答辩话术",["被问'市场够大吗'：先承认 66.6 万只是展会之一，再指高校与酒店存量——我们吃的是手续服务空白带，不是客流总量。"]]],s:["http://www.gd.gov.cn/gdywdt/ydylygd/content/mpost_4892679.html","https://www.gov.cn/yaowen/liebiao/202611/content_7085131.htm"]},
+ pain:{t:"痛点与合规边界深挖",h:[["引文出处",["中国旅游研究院《中国入境旅游发展报告2024—2025》：英文地图、景区预约、境外 APP 登录、语言障碍等堵点。","人民日报 2026-05-06：涉外支付覆盖不足、小型旅馆婉拒接待、部门分割政策碎片化。"]],["法律边界",["未登记报送＝警告、可并处 2000 以下罚款（《出境入境管理法》39、76 条）。","逾期居留才涉非法居留（78 条）；我们不把两者混说。","只引导官方渠道、不代办；不承诺签证结果、不出具法律意见。"]]],s:["https://www.gov.cn/yaowen/liebiao/202503/content_7016031.htm","http://paper.people.com.cn/rmlt/pc/content/202605/06/content_30159229.html"]},
+ fit:{t:"自由行（FIT）趋势深挖",h:[["数据与口径",["入境跟团仅约三成（行业估算，财新周刊 2026-05）；文旅部口径入境需求由跟团转向自主出行、行程分散化。","全球独自旅行市场 2025 年 5498 亿美元、2026–2033 CAGR 14.6%（Grand View Research）；2025 全球国际游客 15 亿 +4%，亚太 3.31 亿 +6%（UN Tourism Barometer 2026-01）。","欧洲约三成受访者未来一年可能独自出行（DERTOUR 2026-08）；独行者停留更长、更避开旺季。"]],["为什么自由行越来越多",["学术访谈研究：自由与灵活、按自己节奏兴趣行事是首要动机；安全与成本是主要顾虑（Griffith 大学 solo travel 动机研究）。","社媒种草与免签把决策成本降到\"看好就来、来了再改\"；#ChinaTravel 海外浏览 280 亿（经济观察报 2026-11）。"]],["对我们意味着什么",["跟团时代导游兜底的登记／支付／交通／语言，如今落在个人头上——需求没消失，只是换了承担者。","我们接住的正是这一层：可信本地信息＋全程过程陪伴＋多平台连接；商务客与留学生同构复用。"]]],s:["https://weekly.caixin.com/2026-05-23/102446835.html","https://www.grandviewresearch.com/industry-analysis/solo-travel-market-report","https://pre-webunwto.s3.eu-west-1.amazonaws.com/s3fs-public/2026-01/260120-international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world-en.pdf","https://ftnnews.com/travel-news/tours/dertour-survey-finds-growing-european-demand-for-slow-and-solo-travel/","https://research-repository.griffith.edu.au/bitstream/10072/399585/2/Yang448161-Accepted.pdf"]},
+ policy:{t:"政策库：从法条到任务卡",h:[["它到底是什么",["不是网页合集，也不是问答语料。每条是一条结构化任务卡：触发条件（身份／城市／签证状态）＋材料清单＋受理窗口＋时限＋例外情形＋官方依据＋核对日期。","32 件＝27 件内置＋5 件中山大学校本；四阶段：来华前 7、抵达初期 10、在学日常 10、离境前后 5。"]],["怎么做出来的（五步）",["① 官方源监测：移民局、教育部、人民银行、海关总署、留学基金委与《出境入境管理法》原文；② 条款拆解：一条法规拆成条件、动作、材料、时限、例外；③ 属地映射：国家—城市—机构—校区四级，珠海校区归珠海受理这类差异单独标；④ 双人复核：每条注明证据等级（S1 一手／S3 公开指引）与核对日期；⑤ 失效预警：政策变动 48 小时内更新，过期条目自动降级为待核实。"]],["为什么通用模型做不到",["通用模型能给一段像样的话，给不了窗口地址、办理时限、属地例外和责任人。入境事务答错一次，客人白跑一趟、酒店挨罚（《出境入境管理法》39、76 条）。","我们不生成答案，我们编排动作：先办哪个、卡在哪、找谁、带什么——这套流程知识不在任何公开语料里，只在实际办理记录里长出来。"]],["专业性从哪来",["旅游管理训练：政策文本编码、服务蓝图（前台触点与后台支撑）、游客信息搜寻行为研究——把服务设计落成任务卡与状态机。","以前靠旅行社 OP 岗的老师傅、Excel 和微信群，一人一天管几十人；现在同一套规则变成状态机，一人可管上千人，且每条可追溯。"]],["四个板块怎么分工",["①问答检索：客人侧，答一句带窗口／材料／依据的话，查不到说待核实。","②内容生产：机构侧，把报到须知、参展通知生成中英任务卡与提醒（其他语种按需、人工抽检）。","③预测优化：规划中，用受理记录预测峰值窗口，帮机构排班定价，不承诺精度。","④流程智能体：核心，任务卡带状态跨系统推进，销项与留痕。"]],["怎么用",["个人端：按身份生成任务线，到点提醒、办完销项；机构端：批量下发、看谁没办、导出留痕；智能体：只答带来源的条目，查不到就说待核实。"]],["已知边界",["不代办、不承诺签证结果、不出法律意见；持牌服务转合作机构。属地细则以当地窗口最新口径为准，条目里标复核状态。"]],],s:[]},
+ cases:{t:"同题实测：口径与回放",h:[["实测设置",["2026-11-27 上午，同一提示词：生成《中山大学珠海校区·泰国留学生报到指南》2026 秋季，要求可直接下发、每条注明依据与核对日期。","通用模型（DeepSeek）：检索 11 个网页，一次生成约 3500 字；报到日期写 2026-09-03，已过期。","InboundGo 智能体：4 分 08 秒，十余次官方源核验（移民局、12367、珠海公安出入境、广东政务服务网）。"]],["交付差异",["六模块＋T-90→T+30 时间轴；中英双语文档；材料清单标原件／复印件。","5 项查不实信息单列待核实、附核实电话；每条标核对日期 2026-11-27。","身份要素先确认：来华学习不适用中泰互免签证，须持 X1／X2 签证。"]],["现场回放",["智能体会话可现场回放；学生端页面内嵌 56 秒真实录屏（完整版 7 分 39 秒）。"]]],s:["https://www.scnet.cn/ui/chatbot/agent/share?shareId=9e0188d0bac0464d8418b6314085a703&requestSource=Coder-AIHub&conversationId=2126170284436762626"]},
+ position:{t:"竞争定位深挖",h:[["答辩开场价值句",["对客人是向导，对机构是台账，对监管是留痕——同一条任务线，三种价值。","被追问时先给价值句，再调下面口径。"]],["大厂解法与边界",["飞猪帮帮等：订单内值机、退订、入境卡协助；答案依据是自家订单数据。","边界：只管自家订单；订单外的登记、支付、证件没有产品系统地跟。"]],["我们的边界",["我们也不代办执行：做过程管理——提醒、销项、留痕。","持牌服务转合作机构；人力代办按人天收费，我们按机构年费收费。"]]],s:["https://aka.doubaocdn.com/l/wAfE8SQmom"]},
+ finance:{t:"财务与成本深挖",h:[["三年测算",["Y1 85.9 万 / 10 家；Y2 488.4 万 / 46 家；Y3 1857.8 万 / 156 家；毛利 78–84%。","收入＝客户数×客单价；客单价为试点假设：高校 3.98 万/年、展会 5–30 万/届、酒店 1–3 万/店/年。"]],["敏感性",["客单价或客户数下浮 30%，Y3 收入约 1300.5 万，毛利率仍高于 60%。","极端情景靠储备与里程碑收款缓冲；储备≥3 个月固定支出。"]],["成本结构",["不持场地、不堆人力：成本以研发人力＋云资源＋政策运营为主。","高校按学年、展会按届、酒店按店年费收取，回款峰谷与学期、展季对齐。"]],],s:[]},
+ team:{t:"团队与支持体系",h:[["个人",["龚宏旭：中山大学旅游管理硕士在读、会展经济与管理本科（校级优秀论文）。","Momenta 项目助理实习：把量产系统拆成任务、逐项核验；为经历与方法论支撑，非合作承诺。负责产品设计、政策编码与交付。"]],["学校",["中山大学旅游学院：文商旅体展融合与目的地治理的长期积累。","本校国际学生、访学与会议就是第一批真实用户与流程试验场，试点从校园跑起。"]],["逸创社 Blue Hub",["中山大学软件工程学院与国家大学科技园共建的 AI 创新创业枢纽，2025 年 9 月启动。","提供空间、创业辅导、政策咨询、技术与算力资源；科创班按项目制孵化，已孵化多支 AI+商业跨学科团队。"]],["教师团队",["旅游学院教师团队，研究方向覆盖旅游经济与政策、目的地治理、会展与节事、服务与体验设计。","与本项目需要的政策分析、流程拆解高度契合；提供研究方法和产业渠道，不单独署名。"]],["为什么是我们",["场景一手：留学生报到与居留许可属地受理就在本校；广交会贸易服务展区成效评估研究（进行中）覆盖展会客群手续链条。","方法可核验：政策量化与编码训练落在来源、核对日期、属地复核上；机构台账留痕可导出，信任靠记录不靠话术。"]],["机构端交付模型",["不让机构自建库：高校／展会／酒店三套行业包预装清单、窗口字段与台账结构；机构只填联系人、窗口时间、内部审批流。","我们提供配置指引服务＋政策更新订阅；试点反馈的窗口受理与被拒原因回流成执行数据飞轮。"]],],s:["https://sse.sysu.edu.cn/basic/1045","https://www.momenta.cn/article/96.html"]},
+ risk:{t:"风险控制深挖",h:[["五类风险与对策",["合规与登记 5×4＝20：政策库逐条标来源＋人工复核；只引导官方渠道、不代办。","数据与幻觉 4×3＝12：检索增强并附政策出处；最小收集、脱敏存储；人工复核。","市场需求 3×3＝9：先锁年费刚需客户（高校／酒店），展会按届结算；试点后再复制。","运营质量 3×3＝9：标准化任务模板与验收清单；单项目复盘；预算封顶。","流动性 4×2＝8：储备≥3 个月固定支出；按里程碑收款；回款节奏与年费对齐。"]],["分级规则",["影响×概率各 1–5 分：一级 20–25 每周复盘；二级 10–19 双周；三级 1–9 月度。","合规与登记 5×4＝20 为唯一一级：政策库逐条标来源＋人工复核。"]],["运营红线",["不承诺签证结果、不出具法律意见；持牌服务转合作机构。","储备≥3 个月固定支出；按里程碑收款；预算封顶。"]]],s:[]}
+};
+window.Deep={
+  open:function(k){
+    var d=DEEP[k], html="<h3>"+d.t+"</h3>";
+    d.h.forEach(function(sec){html+="<h4>"+sec[0]+"</h4><ul>"+sec[1].map(function(li){return "<li>"+li+"</li>"}).join("")+"</ul>"});
+    if(d.s.length)html+='<p class="src">来源：'+d.s.map(function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+"</a>"}).join("")+"</p>";
+    document.getElementById("deepBody").innerHTML=html;
+    document.body.classList.add("deep-open");
+  },
+  close:function(){document.body.classList.remove("deep-open")}
+};
+/* ---------- 真实网页切换 ---------- */
+var tabs=document.getElementById("tabs6");
+tabs.addEventListener("click",function(ev){
+  var b=ev.target.closest("button"); if(!b)return;
+  tabs.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.getElementById("live6").src=b.getAttribute("data-src");
+});
+/* ---------- 智能体抽屉 ---------- */
+window.AgentUI={
+  open:function(hint){
+    var body=document.getElementById("drawerBody"), url=window.INBOUNDGO_AGENT_URL;
+    body.innerHTML='<iframe src="'+url+'" title="InboundGo 智能体" allow="microphone"></iframe><a class="drawer-ext" href="'+url+'" target="_blank" rel="noopener">新窗口打开 ↗</a>';
+    var h=document.getElementById("agHint");
+    if(h){h.textContent=hint||""; h.style.display=hint?"inline":"none";}
+    document.body.classList.add("agent-open");
+  },
+  close:function(){document.body.classList.remove("agent-open")}
+};
+/* ---------- 首页导览跳转 ---------- */
+window.Jump={sec:function(i){ if(document.body.classList.contains("present"))Present.go(i); else secs[i].scrollIntoView({behavior:"smooth"}); }};
+/* ---------- 演讲模式 ---------- */
+var cur=0;
+var pdots=document.getElementById("pdots");
+secs.forEach(function(s,i){var d=document.createElement("i");d.onclick=function(){Present.go(i)};pdots.appendChild(d);});
+function fitCur(){if(!document.body.classList.contains("present"))return;var sec=secs[cur];var w=sec.querySelector(".wrap");if(!w)return;w.style.transform="none";var availH=window.innerHeight-100;var availW=window.innerWidth-80;var h=w.scrollHeight,wd=w.scrollWidth;var sc=Math.min(1,availH/Math.max(h,1),availW/Math.max(wd,1));w.style.transform="scale("+sc.toFixed(4)+")";}
+window.addEventListener("resize",function(){fitCur();});
+window.addEventListener("load",function(){fitCur();});
+window.Present={
+  enter:function(){document.body.classList.add("present");this.go(cur);document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(function(){});},
+  exit:function(){document.body.classList.remove("present");if(document.fullscreenElement)document.exitFullscreen();secs[cur].scrollIntoView();},
+  go:function(i){cur=Math.max(0,Math.min(secs.length-1,i));
+    secs.forEach(function(s,k){s.classList.toggle("on",k===cur)});
+    pdots.querySelectorAll("i").forEach(function(d,k){d.classList.toggle("on",k===cur)});
+    document.getElementById("pg").textContent=(cur+1)+" / "+secs.length;
+    secs[cur].scrollTop=0;
+    var rev=secs[cur].querySelectorAll(".reveal,.grow");
+    rev.forEach(function(e,k){e.style.transitionDelay=(k*70)+"ms";e.classList.add("in")});
+    setTimeout(function(){rev.forEach(function(e){e.style.transitionDelay=""})},rev.length*70+600);
+    secs[cur].querySelectorAll("[data-count]").forEach(countUp);fitCur();setTimeout(fitCur,350);setTimeout(fitCur,900);
+  },
+  next:function(){this.go(cur+1)}, prev:function(){this.go(cur-1)}
+};
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){ if(document.body.classList.contains("zoom-open"))Zoom.close(); else if(document.body.classList.contains("deep-open"))Deep.close(); else if(document.body.classList.contains("agent-open"))AgentUI.close(); else if(document.body.classList.contains("present"))Present.exit(); return; }
+  if(!document.body.classList.contains("present"))return;
+  if(e.target.tagName==="IFRAME"||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();Present.next()}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();Present.prev()}
+  else if(e.key==="Home"){Present.go(0)} else if(e.key==="End"){Present.go(secs.length-1)}
+});
+/* 深链：#p/N 直接进入演讲模式第 N 屏 */
+(function(){var m=location.hash.match(/#p\/(\d+)/);if(m){Present.enter();Present.go(parseInt(m[1],10)-1);}})();
+</script>
+<script>
+(function(){
+  var base="https://www.scnet.cn/ui/chatbot/agent/share?shareId=9e0188d0bac0464d8418b6314085a703&requestSource=Coder-AIHub";
+  var P={
+    tourist:"我是来华游客，第一次到中国，计划在珠海停留 4 天。请给我一份按天可执行的行程与必办事项：住宿登记、支付与上网、景点动线与交通；每条注明依据与核对日期，查不到的请说明待核实。",
+    student:"我是来华留学生，将在中山大学珠海校区学习。请生成从 T-90 到 T+30 的任务清单：签证与居留许可、住宿登记、体检、银行卡与手机卡、校园报到；每条注明依据与核对日期，查不到的请说明待核实。"
+  };
+  function biz(i){return "我是来华商务客，行业为"+i+"，来珠海 3 天，目的是参展与客户拜访。请生成接待与行程方案：参展证件与布撤展时间、客户拜访动线、住宿登记、支付与上网；每条注明依据与核对日期，查不到的请说明待核实。";}
+  var cur="tourist", ta=document.getElementById('idPrompt'), ind=document.getElementById('idInd');
+  if(!ta) return;
+  function build(){var t=cur==='business'?biz(ind.value):P[cur]; ta.value=t; return t;}
+  Array.prototype.forEach.call(document.querySelectorAll('.idchip'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.idchip'),function(x){x.classList.remove('on')});
+      b.classList.add('on'); cur=b.getAttribute('data-p');
+      ind.style.display=cur==='business'?'inline-block':'none'; build();
+    });
+  });
+  if(ind) ind.addEventListener('change',build);
+  function copy(t){
+    var ok=false;
+    try{ ta.focus(); ta.select(); ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    if(ok){ document.getElementById('idTip').textContent='✓ 已复制，去智能体按 ⌘V'; return true; }
+    if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){document.getElementById('idTip').textContent='✓ 已复制，去智能体按 ⌘V';},function(){document.getElementById('idTip').textContent='已选中，按 ⌘C 复制';}); }
+    return false;
+  }
+  document.getElementById('idCopy').addEventListener('click',function(){copy(ta.value);});
+  document.getElementById('idGo').addEventListener('click',function(){
+    var t=build(); copy(t);
+    document.getElementById('idTip').textContent='已复制 ✓ 在打开的输入框按 ⌘V 粘贴，回车发送';
+    if(window.AgentUI && window.AgentUI.open){ AgentUI.open('提示词已复制 · 在下方输入框按 ⌘V 粘贴后回车'); }
+    else { window.open(base,'_blank','noopener'); }
+  });
+  build();
+})();
+</script>
+<script>
+(function(){
+  var t=document.getElementById("tabs3"); if(!t) return;
+  var f=document.getElementById("live3"), o=document.getElementById("stageOpen");
+  t.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      t.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");
+      var src=b.getAttribute("data-src");
+      f.setAttribute("src",src);
+      o.setAttribute("href",src.replace("?embed=1",""));
+    });
+  });
+})();
+</script>
+</body>
+</html>

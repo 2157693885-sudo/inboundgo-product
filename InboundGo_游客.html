@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InboundGo · 来华游客</title>
+<meta name="description" content="面向来华游客（自由行/团队游）与文旅机构（旅行社/酒店/地接）的入境事务：客户端生成带来源的任务清单，机构端批量交付与合规留痕。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== InboundGo 游客 · 沿用教育端设计系统（墨绿×暖米×珊瑚） ===== */
+:root{
+  --pine-950:#071F1B;--pine-900:#0A2A23;--pine-800:#0F3A2F;--pine-700:#14503F;--pine-600:#1B5E47;--pine-500:#2E7D5B;--pine-200:#BFDCCB;--pine-100:#E1EEE5;--pine-050:#F0F6F1;
+  --cream-050:#FBF8F1;--cream-100:#F6F0E3;--cream-200:#EDE5D3;
+  --coral-600:#CE5738;--coral-500:#E07A5F;--coral-400:#EB9A81;--coral-100:#FBE9E2;
+  --gold-500:#C2A14E;--gold-100:#F4EDDA;
+  --ink-900:#161D1A;--ink-700:#37443F;--ink-600:#4F5D57;--ink-500:#6C7B74;--ink-400:#8C9A92;--ink-200:#D6DED8;
+  --bg:#FBF8F1;--surface:#FFFFFF;--line:#E9E2D2;--line-strong:#DAD2BD;
+  --font-sans:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-serif:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+  --sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;--sp-12:48px;--sp-16:64px;
+  --r-sm:12px;--r-md:16px;--r-lg:22px;--r-full:999px;
+  --sh-3:0 8px 24px rgba(70,56,30,.09),0 2px 8px rgba(70,56,30,.05);
+  --ease:cubic-bezier(.22,.61,.36,1);--maxw:1200px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink-900);font-family:var(--font-sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--pine-700)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ico{display:inline-flex;width:18px;height:18px;flex:0 0 18px}
+.ico svg{width:100%;height:100%}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.97);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px);height:64px;display:flex;align-items:center;gap:var(--sp-4)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--pine-800);font-weight:700;white-space:nowrap}
+.brand .ico{width:26px;height:26px;color:var(--pine-700)}
+.brand small{font-weight:500;color:var(--ink-500);font-size:.8rem}
+.back{font-size:.84rem;color:var(--ink-500);text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--pine-700)}
+.langs{display:flex;gap:4px;margin-left:auto;background:var(--cream-100);border-radius:var(--r-full);padding:3px}
+.langs button{border:0;background:none;cursor:pointer;font-family:inherit;font-size:.8rem;font-weight:600;color:var(--ink-500);border-radius:var(--r-full);padding:4px 12px}
+.langs button.on{background:var(--pine-700);color:#fff}
+.btn-ai{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;background:var(--pine-700);color:#fff;font-weight:650;font-size:.86rem;border-radius:var(--r-full);padding:9px 16px;font-family:inherit}
+.btn-ai:hover{background:var(--pine-600)}
+@media(max-width:760px){.back{display:none}.brand small{display:none}}
+.hero{position:relative;overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,20,0) 32%,rgba(8,24,20,.44) 64%,rgba(7,20,17,.9) 100%)}
+.hero-in{position:relative;z-index:2;min-height:min(52vh,500px);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--sp-16) clamp(28px,8vw,104px) var(--sp-10)}
+.hero-in .eyebrow{color:var(--coral-400);margin-bottom:var(--sp-4)}
+.hero-in h1{color:#fff;font-family:var(--font-serif);font-weight:600;font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.18;max-width:24ch;margin:0;text-shadow:0 3px 22px rgba(0,0,0,.45)}
+.hero-sub{color:rgba(255,255,255,.86);max-width:58ch;margin:var(--sp-4) 0 0;font-size:clamp(.94rem,1.3vw,1.06rem)}
+.section{padding:var(--sp-12) 0}
+.section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:center;gap:10px;color:var(--ink-500);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 var(--sp-6)}
+.sec-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-title{font-family:var(--font-serif);font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.24;margin:0 0 var(--sp-3)}
+.sec-lead{color:var(--ink-600);max-width:66ch;margin:0 0 var(--sp-8)}
+.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5)}
+.side-card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-8);transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+.side-card:hover{border-color:var(--pine-500);box-shadow:var(--sh-3);transform:translateY(-3px)}
+.side-card>.ico{width:34px;height:34px;color:var(--pine-700);margin-bottom:var(--sp-4)}
+.side-card .who{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--coral-600);margin-bottom:var(--sp-3)}
+.side-card h3{font-family:var(--font-serif);font-size:1.35rem;margin:0 0 var(--sp-2)}
+.side-card p{color:var(--ink-600);font-size:.92rem;margin:0 0 var(--sp-4)}
+.side-card ul{list-style:none;margin:0 0 var(--sp-5);padding:0;display:flex;flex-direction:column;gap:8px}
+.side-card li{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;color:var(--ink-700)}
+.side-card li .ico{width:16px;height:16px;color:var(--coral-500);margin:3px 0 0}
+.side-go{display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--pine-700);font-size:.92rem}
+@media(max-width:760px){.side-grid{grid-template-columns:1fr}}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--gold-100);border:1px solid #EADFC2;border-radius:var(--r-sm);padding:var(--sp-4) var(--sp-5);font-size:.87rem;color:#6B5416;margin:var(--sp-6) 0 0}
+.note .ico{color:var(--gold-500);margin-top:3px}
+.note.green{background:var(--pine-050);border-color:var(--pine-200);color:var(--pine-800)}
+.note.green .ico{color:var(--pine-600)}
+.trust-row{display:flex;flex-wrap:wrap;gap:var(--sp-4) var(--sp-8);padding:var(--sp-6) 0}
+.trust-row div{display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--ink-600)}
+.trust-row .ico{color:var(--pine-600)}
+.crumb{padding:var(--sp-4) 0 0;font-size:.84rem;color:var(--ink-500)}
+.crumb a{color:var(--pine-600);text-decoration:none}
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-8);box-shadow:var(--sh-3)}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-5)}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--ink-700);margin-bottom:6px}
+.field select,.field input{width:100%;font-family:inherit;font-size:.92rem;color:var(--ink-900);background:var(--cream-050);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:10px 12px;min-height:44px}
+.field select:focus,.field input:focus{outline:none;border-color:var(--pine-500);box-shadow:0 0 0 3px rgba(46,125,91,.18)}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);margin-top:var(--sp-6)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:650;font-size:.94rem;border-radius:var(--r-full);padding:12px 26px;transition:transform .2s var(--ease),background .2s var(--ease)}
+.btn-primary{background:var(--coral-500);color:#fff;box-shadow:0 14px 30px -14px rgba(206,87,56,.62)}
+.btn-primary:hover{background:var(--coral-600);transform:translateY(-2px)}
+.btn-ghost{background:var(--surface);color:var(--pine-700);border:1px solid var(--line-strong)}
+.btn-ghost:hover{border-color:var(--pine-500)}
+.btn-sm{padding:8px 16px;font-size:.84rem}
+@media(max-width:880px){.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.persona{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--sp-5)}
+.persona span{background:var(--pine-100);color:var(--pine-800);border-radius:var(--r-full);font-size:.8rem;font-weight:600;padding:5px 14px}
+.prog{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 18px;margin-bottom:var(--sp-6)}
+.prog b{font-size:.86rem;color:var(--pine-700);white-space:nowrap}
+.prog .bar{flex:1;height:7px;border-radius:4px;background:var(--cream-200);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--pine-600);border-radius:4px;transition:width .4s var(--ease)}
+.prog span{font-size:.8rem;color:var(--ink-500);white-space:nowrap}
+.stage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.stage-head{padding:var(--sp-4) var(--sp-5);color:#fff;font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:8px}
+.stage-head small{font-weight:500;opacity:.82;font-size:.72rem;margin-left:auto}
+.stage.s0 .stage-head{background:var(--pine-700)}
+.stage.s1 .stage-head{background:var(--coral-600)}
+.stage.s2 .stage-head{background:var(--pine-600)}
+.stage.s3 .stage-head{background:var(--ink-500)}
+.task{border-top:1px solid var(--line);padding:var(--sp-3) var(--sp-4)}
+.task:first-of-type{border-top:0}
+.task-row{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.task-row input{width:18px;height:18px;margin-top:3px;accent-color:var(--pine-600);cursor:pointer;flex:0 0 18px}
+.task b{display:block;font-size:.88rem;line-height:1.4;color:var(--ink-900)}
+.task.done b{color:var(--ink-400);text-decoration:line-through}
+.task .sub{display:block;font-size:.77rem;color:var(--ink-500);line-height:1.5;margin-top:2px}
+.task-detail{display:none;margin:8px 0 4px 28px;background:var(--pine-050);border:1px solid var(--pine-200);border-radius:var(--r-sm);padding:10px 14px;font-size:.78rem;color:var(--ink-700)}
+.task.open .task-detail{display:block}
+.task-detail p{margin:0 0 6px}
+.task-detail p:last-child{margin:0}
+.task-detail b{font-size:.78rem;color:var(--pine-800);text-decoration:none}
+.nav-link{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--coral-600,#CE5738);color:#fff;font-size:.7rem;text-decoration:none;vertical-align:1px}
+.src{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;color:var(--pine-600);background:#fff;border:1px solid var(--pine-200);border-radius:6px;padding:2px 8px;margin-top:4px}
+.src .ico{width:11px;height:11px}
+@media(max-width:980px){.stage-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stage-grid{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4);margin-bottom:var(--sp-6)}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-5) var(--sp-6)}
+.stat .n{font-family:var(--font-serif);font-size:2rem;font-weight:700;color:var(--pine-700);line-height:1.2}
+.stat .l{font-size:.8rem;color:var(--ink-500)}
+.stat.warn .n{color:var(--coral-600)}
+@media(max-width:880px){.stats{grid-template-columns:repeat(2,1fr)}}
+.toolbar{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.mock-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:.86rem}
+.mock-table th{background:var(--pine-050);color:var(--pine-800);text-align:left;font-size:.77rem;letter-spacing:.04em;padding:10px 16px;border-bottom:1px solid var(--line)}
+.mock-table td{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--ink-700)}
+.mock-table tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:var(--r-full);padding:2px 10px}
+.pill.done{background:var(--pine-100);color:var(--pine-700)}
+.pill.doing{background:var(--coral-100);color:var(--coral-600)}
+.pill.todo{background:var(--cream-200);color:var(--ink-600)}
+.linklike{border:0;background:none;cursor:pointer;font-family:inherit;color:var(--pine-600);font-weight:650;font-size:.82rem;padding:0}
+.linklike:hover{text-decoration:underline}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4);margin:var(--sp-6) 0}
+.board .b{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4) var(--sp-5)}
+.board .b h5{margin:0 0 8px;font-size:.84rem}
+.board .bar{height:6px;border-radius:3px;background:var(--cream-200);overflow:hidden}
+.board .bar i{display:block;height:100%;background:var(--pine-600)}
+.board .b span{font-size:.74rem;color:var(--ink-500)}
+@media(max-width:880px){.board{grid-template-columns:repeat(2,1fr)}}
+.audit{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-5) var(--sp-6)}
+.audit h4{margin:0 0 var(--sp-3);font-size:.95rem}
+.audit ul{list-style:none;margin:0;padding:0}
+.audit li{display:flex;gap:12px;font-size:.82rem;color:var(--ink-600);padding:7px 0;border-top:1px dashed var(--line)}
+.audit li:first-child{border-top:0}
+.audit time{color:var(--ink-400);font-variant-numeric:tabular-nums;white-space:nowrap}
+.modal-mask{position:fixed;inset:0;z-index:80;background:rgba(7,20,17,.5);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-mask.show{display:flex}
+.modal{background:var(--bg);border-radius:var(--r-lg);max-width:720px;width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(7,31,27,.4)}
+.modal-head{display:flex;align-items:center;gap:10px;padding:var(--sp-5) var(--sp-6);border-bottom:1px solid var(--line)}
+.modal-head h3{margin:0;font-family:var(--font-serif);font-size:1.15rem}
+.modal-head .x{margin-left:auto;border:0;background:none;cursor:pointer;color:var(--ink-500);width:34px;height:34px}
+.modal-body{overflow:auto;padding:var(--sp-6)}
+.pack-tabs{display:flex;gap:6px;margin-bottom:var(--sp-4)}
+.pack-tabs button{border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:600;border-radius:var(--r-full);padding:6px 16px;color:var(--ink-600)}
+.pack-tabs button.on{background:var(--pine-700);border-color:var(--pine-700);color:#fff}
+.pack{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-6);font-size:.88rem}
+.pack h4{font-family:var(--font-serif);margin:0 0 4px}
+.pack .meta{font-size:.78rem;color:var(--ink-500);margin-bottom:var(--sp-4)}
+.pack h5{margin:var(--sp-4) 0 6px;font-size:.86rem;color:var(--pine-800)}
+.pack ul{margin:0;padding-left:20px;color:var(--ink-700)}
+.pack li{margin:3px 0}
+.pack .ai-mark{margin-top:var(--sp-4);font-size:.74rem;color:var(--coral-600);background:var(--coral-100);border-radius:8px;padding:6px 12px}
+.fab{position:fixed;right:26px;bottom:26px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:var(--pine-700);color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:650;font-size:.9rem;border-radius:var(--r-full);padding:13px 22px;box-shadow:0 16px 36px -14px rgba(7,31,27,.6)}
+.fab:hover{background:var(--pine-600)}
+.drawer-mask{position:fixed;inset:0;z-index:70;background:rgba(7,20,17,.45);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(1200px,96vw);background:var(--bg);box-shadow:-20px 0 60px rgba(7,31,27,.3);transform:translateX(102%);transition:transform .3s var(--ease);display:flex;flex-direction:column}
+body.agent-open .drawer-mask{opacity:1;pointer-events:auto}
+body.agent-open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line);background:var(--surface)}
+.drawer-head b{font-size:.96rem}
+.drawer-head small{color:var(--ink-500);font-size:.72rem;display:block}
+.drawer-close{margin-left:auto;border:0;background:none;cursor:pointer;color:var(--ink-500);width:34px;height:34px}
+.drawer-body{flex:1;overflow:auto;position:relative}
+.drawer-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drawer-ext{position:absolute;right:14px;bottom:14px;z-index:6;background:var(--pine-700);color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(7,31,27,.35)}
+.agent-ph{padding:var(--sp-8) var(--sp-6);text-align:center;color:var(--ink-600)}
+.agent-ph .ico{width:44px;height:44px;color:var(--pine-500);margin-bottom:var(--sp-4)}
+.agent-ph h4{font-family:var(--font-serif);color:var(--ink-900);margin:0 0 var(--sp-3)}
+.agent-ph p{font-size:.87rem;margin:0 0 var(--sp-4);text-align:left}
+.agent-ph code{display:block;text-align:left;background:var(--pine-950);color:#BFDCCB;font-size:.75rem;border-radius:var(--r-sm);padding:var(--sp-4);overflow:auto}
+.agent-panel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-5);background:linear-gradient(140deg,var(--pine-800),var(--pine-950));border-radius:var(--r-lg);padding:var(--sp-8);color:#fff;margin-top:var(--sp-8)}
+.agent-panel .ico{width:36px;height:36px;color:var(--coral-400)}
+.agent-panel h3{font-family:var(--font-serif);margin:0 0 4px;font-size:1.22rem}
+.agent-panel p{margin:0;color:rgba(255,255,255,.75);font-size:.87rem;max-width:52ch}
+.agent-panel .btn{margin-left:auto;background:var(--coral-500);color:#fff}
+.agent-panel .btn:hover{background:var(--coral-600)}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);z-index:90;background:var(--pine-900);color:#fff;font-size:.86rem;border-radius:var(--r-full);padding:11px 24px;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:var(--sp-8) 0;margin-top:var(--sp-12)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-8);font-size:.79rem;color:var(--ink-500)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
+@media print{
+  .topbar,.fab,.drawer,.drawer-mask,.toast,.agent-panel,.note,.toolbar,.form-card,.crumb,footer,.no-print{display:none!important}
+  body{background:#fff}
+  .stage-grid{grid-template-columns:repeat(2,1fr)}
+  .task-detail{display:block!important}
+  .section{padding:12px 0}
+}
+
+/* 内嵌（iframe）紧凑模式：门户里演示时更像真界面 */
+html.embedded .hero-in{min-height:auto!important;padding:12px clamp(16px,3vw,28px) 10px!important}
+html.embedded .hero-in h1{font-size:1.05rem!important;line-height:1.3!important;max-width:none!important}
+html.embedded .hero-sub,html.embedded .hero-in .eyebrow{display:none!important}
+html.embedded .hero-media{display:none!important}
+html.embedded .section{padding:16px 0!important}
+html.embedded .fab{display:none}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="back" href="InboundGo_总门户.html">← <span data-t="back">总门户</span></a>
+    <a class="brand" href="#/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V12C6 7.5 8.5 4.5 12 4.5C15.5 4.5 18 7.5 18 12V20" stroke-width="2.4"/><path d="M8.5 14L11 16.5L15 11" stroke="#CE5738" stroke-width="2.4"/></svg></span>
+      InboundGo<small data-t="brandSub">来华游客</small>
+    </a>
+    <div class="langs" id="langs">
+      <button data-lang="zh" class="on">中</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <button class="btn-ai" onclick="AgentUI.open()">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.3-4.1A7.5 7.5 0 1 1 20 12z"/></svg></span>
+      <span data-t="askAI">问 AI 助手</span>
+    </button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <span>InboundGo · <span data-t="brandSub">来华游客</span></span>
+    <span>© 2026 InboundGo</span>
+  </div>
+</footer>
+
+<button class="fab no-print" onclick="AgentUI.open()">
+  <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg></span>
+  <span data-t="aiBtn">AI 助手</span>
+</button>
+
+<div class="drawer-mask" onclick="AgentUI.close()"></div>
+<aside class="drawer">
+  <div class="drawer-head">
+    <div><b>InboundGo <span data-t="agent">智能体</span></b></div>
+    <button class="drawer-close" onclick="AgentUI.close()" aria-label="close">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="modal-mask" id="modalMask" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button class="x" onclick="closeModal()">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 配置：超算智能体链接（发布后填入，全站抽屉自动嵌入） ===== */
+window.INBOUNDGO_AGENT_URL = "https://www.scnet.cn/ui/aihub/agent/ghx2157693885/inboundgo-entry-assistant";
+
+(function(){
+"use strict";
+
+var LANG = localStorage.getItem("ig_tour_lang") || "zh";
+var T = {
+zh:{
+  back:"总门户", brandSub:"来华游客", askAI:"问 AI 助手", aiBtn:"AI 助手", agent:"智能体",
+  agentRule:"", demoMark:"",
+  footRule:"口径：主文只写事项；具体时限由智能体确认城市与签证类型后，引用官方来源给出",
+  heroEyebrow:"InboundGo · 来华游客", heroT:"游中国那些事，跟着做就行",
+  heroSub:"免签资格、住宿登记、支付通讯、景区预约、离境退税——按旅程排好顺序，每条附官方来源。",
+  choose:"选择你的入口",
+  cWho:"TO C · 客户端", cTitle:"游客 · 客户端", cDesc:"自由行、团队游与过境游旅客本人使用。",
+  cList:["按时间轴排好的任务清单，可勾选、可打印","材料模板与中英双语指引（多语种体系与教育端对齐，翻译补齐中）","每条附官方来源与核对日期，缺信息先追问"],
+  cGo:"进入客户端",
+  bWho:"TO B · 机构端", bTitle:"文旅机构 · 机构端", bDesc:"旅行社、酒店与地接社的接待 / 前台人员使用。",
+  bList:["团队 / 散客名单导入，一键生成多语种接待任务包","住宿登记完成度看板与到期提醒","合规留痕，审计记录可导出"],
+  bGo:"进入机构端",
+  branchNote:"",
+  trust1:"每条政策附官方来源与核对日期", trust2:"中英双语界面 · 多语种补齐中", trust3:"缺信息先追问，无来源不硬答", trust4:"数据仅存本机，不上传",
+  agentPanelT:"把具体情况交给智能体", agentPanelP:"告诉它你的国籍、城市、日期与签证类型，它会补全信息、给出带官方来源的任务清单；没有来源的它会直说“待核实”。", startChat:"开始对话",
+  agentPhT:"智能体待接入", agentPhP:"在超算平台发布 InboundGo 智能体后，把分享链接填入本文件顶部的配置项，即可在此嵌入对话：", agentPhP2:"若平台禁止 iframe 嵌入，此处会自动降级为“新窗口打开 + 二维码”。", agentPhP3:"",
+  clientHead:"游客 · 客户端", clientT:"一条带日期的旅程路径", clientLead:"填写基本信息，生成按时间轴排好的任务清单。每个任务的时限、材料与办理地点由智能体按你的城市与签证类型，引用官方来源生成。",
+  fCountry:"国籍 / 护照签发国", fStyle:"旅行方式", fCity:"入境城市", fDate:"计划入境日期", fVisa:"签证类型", fStay:"停留天数",
+  stFree:"自由行", stTour:"团队游",
+  vFree:"免签", vTransit:"过境免签", vL:"L（旅游）", vUnsure:"未确定",
+  generate:"生成我的任务清单", print:"打印清单", toAgent:"交给智能体细化",
+  progress:"完成进度", done:"已完成",
+  s0:"行前准备", s1:"入境后", s2:"停留期间", s3:"离境",
+  s0tag:"入境前", s1tag:"抵达当日", s2tag:"游览期间", s3tag:"返程前",
+  materials:"所需材料", location:"办理地点", deadline:"时限说明",
+  deadlineNote:"具体时限因城市、签证类型与住宿方式而异；智能体确认信息后引用官方来源给出，以当地最新要求为准。",
+  srcPh:"来源：官方知识库接入后逐条标注",
+  clientNote:"",
+  orgHead:"文旅机构 · 机构端", orgT:"把接待能力变成批量交付", orgLead:"旅行社 / 酒店 / 地接社：名单进来，任务包出去，登记与留痕看得见。",
+  stat1:"在接待团队", stat2:"在接待散客", stat3:"登记完成率", stat4:"待提醒事项",
+  import:"导入名单", genPack:"一键生成接待任务包", exportAudit:"导出合规记录",
+  imported:"示例名单已载入", exported:"合规记录导出为示例文件",
+  thName:"对象（示例）", thIdentity:"身份 / 行程", thProgress:"进度", thAction:"操作",
+  viewPack:"查看任务包", packTitle:"接待任务包（示例）",
+  packGen:"任务包已生成：含行前清单、前台登记指引与应急联络卡（中英双语）",
+  boardTitle:"分阶段完成度", auditTitle:"合规记录",
+  orgNote:"",
+  pillDone:"已完成", pillDoing:"进行中", pillTodo:"待处理",
+  packAiMark:"AI 生成，待人工复核"
+},
+en:{
+  back:"Portal", brandSub:"Tourists", askAI:"Ask AI", aiBtn:"AI Assistant", agent:"Agent",
+  agentRule:"", demoMark:"",
+  footRule:"Policy: the page lists tasks only; exact deadlines are given by the agent with official sources after confirming city and visa type",
+  heroEyebrow:"InboundGo · Tourists", heroT:"Travel China, step by step",
+  heroSub:"Visa-free eligibility, accommodation registration, payments & connectivity, attraction bookings, departure tax refunds — ordered by your journey, each with an official source.",
+  choose:"Choose your entrance",
+  cWho:"TO C · Visitor side", cTitle:"Tourist app", cDesc:"For independent travelers, tour groups and transit visitors themselves.",
+  cList:["Timeline checklist, tickable and printable","Document templates and bilingual guidance (more languages aligned with the education branch, in progress)","Official source and verification date on every item; asks before guessing"],
+  cGo:"Open visitor side",
+  bWho:"TO B · Operator side", bTitle:"Travel operator console", bDesc:"For reception and front-desk teams of travel agencies, hotels and ground handlers.",
+  bList:["Import group / FIT rosters, generate multilingual reception packs in one click","Registration completion board and due reminders","Compliance trail, exportable"],
+  bGo:"Open operator side",
+  branchNote:"",
+  trust1:"Official source + verification date on every policy", trust2:"Chinese / English UI · more languages in progress", trust3:"Asks before guessing; no source, no answer", trust4:"Demo data stays on this device",
+  agentPanelT:"Hand the specifics to the agent", agentPanelP:"Tell it your nationality, city, dates and visa type. It fills the gaps and returns a sourced checklist; without a source it says “to be verified”.", startChat:"Start chat",
+  agentPhT:"Agent not connected yet", agentPhP:"After publishing the InboundGo agent on the supercomputing platform, paste its share link into the config at the top of this file:", agentPhP2:"If the platform blocks iframe embedding, this falls back to “open in new tab + QR code”.", agentPhP3:"Demo wording: a demonstrable version is built; the sourced knowledge base for 3 cities × 3 audiences is being completed.",
+  clientHead:"Tourist · Client", clientT:"A dated path through your journey", clientLead:"Fill in the basics to generate a timeline checklist. In the production version, each task's deadline, documents and location are generated by the agent with official sources for your city and visa type.",
+  fCountry:"Nationality / passport", fStyle:"Travel style", fCity:"Arrival city", fDate:"Planned arrival date", fVisa:"Visa type", fStay:"Length of stay (days)",
+  stFree:"Independent", stTour:"Tour group",
+  vFree:"Visa-free", vTransit:"Transit visa-free", vL:"L (tourist)", vUnsure:"Not sure yet",
+  generate:"Generate my checklist", print:"Print checklist", toAgent:"Refine with the agent",
+  progress:"Progress", done:"done",
+  s0:"Before departure", s1:"On arrival", s2:"During stay", s3:"Departure",
+  s0tag:"Pre-arrival", s1tag:"Arrival day", s2tag:"Sightseeing days", s3tag:"Before return",
+  materials:"Documents", location:"Where", deadline:"Deadline note",
+  deadlineNote:"Exact deadlines vary by city, visa type and accommodation. The agent cites official sources after confirming your details; always follow the latest local requirements.",
+  srcPh:"Source: to be cited per item once the official KB is connected",
+  clientNote:"",
+  orgHead:"Travel operator · Console", orgT:"Turn reception into batch delivery", orgLead:"Travel agencies / hotels / ground handlers: rosters in, task packs out, registration and audit visible. Demo data below.",
+  stat1:"Groups hosted", stat2:"FITs hosted", stat3:"Registration rate", stat4:"Pending reminders",
+  import:"Import roster", genPack:"Generate reception packs", exportAudit:"Export compliance log",
+  imported:"Demo: sample roster loaded", exported:"Demo: compliance log exported as a sample file",
+  thName:"Guest / group (sample)", thIdentity:"Identity / trip", thProgress:"Progress", thAction:"Action",
+  viewPack:"View pack", packTitle:"Reception task pack (sample)",
+  packGen:"Pack generated: pre-departure checklist, front-desk registration guide and emergency card (bilingual)",
+  boardTitle:"Stage completion (demo)", auditTitle:"Compliance trail (demo)",
+  orgNote:"",
+  pillDone:"Done", pillDoing:"In progress", pillTodo:"To do",
+  packAiMark:"AI-generated, pending human review · production items each cite an official source and verification date"
+}
+};
+function t(k){return (T[LANG]&&T[LANG][k])||T.zh[k]||k;}
+
+var ICONS={right:'<path d="M9 6l6 6-6 6"/>',check:'<path d="M4.5 12.5l5 5 10-11"/>',shield:'<path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9-4.1-1.1-7-4.8-7-9V6l7-3z"/><path d="M9.5 12.5l1.8 1.8 3.4-3.8"/>',globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.4 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.4-3.8-8.5S9.5 5.9 12 3.5z"/>',chat:'<path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.3-4.1A7.5 7.5 0 1 1 20 12z"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 20c0-2-.7-3.6-1.8-4.7"/>',org:'<path d="M4 21V6a1 1 0 0 1 1-1h7v16"/><path d="M12 10h7a1 1 0 0 1 1 1v10"/><path d="M7 9h2M7 13h2M7 17h2M15 14h2M15 18h2"/>',sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>',lock:'<rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>',print:'<path d="M7 9V4h10v5"/><path d="M6 9h12a2 2 0 0 1 2 2v5h-3v4H7v-4H4v-5a2 2 0 0 1 2-2z"/>',doc:'<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'};
+function I(n){return '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||ICONS.info)+'</svg></span>';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function L(o){return o[LANG]||o.zh;}
+
+var COUNTRIES=[["FR","法国","France"],["DE","德国","Germany"],["US","美国","USA"],["JP","日本","Japan"],["KR","韩国","Korea"],["AU","澳大利亚","Australia"],["MY","马来西亚","Malaysia"],["TH","泰国","Thailand"],["RU","俄罗斯","Russia"],["BR","巴西","Brazil"],["OT","其他","Other"]];
+var CITIES=[["上海","上海","Shanghai"],["北京","北京","Beijing"],["广州","广州","Guangzhou"],["深圳","深圳","Shenzhen"],["珠海","珠海","Zhuhai"],["杭州","杭州","Hangzhou"],["成都","成都","Chengdu"]];
+function countryName(code){var c=COUNTRIES.find(function(x){return x[0]===code;});return c?(LANG==="en"?c[2]:c[1]):code;}
+function cityName(code){var c=CITIES.find(function(x){return x[0]===code;});return c?(LANG==="en"?c[2]:c[1]):code;}
+function navHTML(x,p){var c=cityName(p.city);var m={reg:[c+"派出所",c+" police station"],extend:[c+"公安局出入境接待大厅",c+" exit-entry administration hall"],tax:[c+"离境退税点",c+" departure tax refund counter"],badge:[c+"展馆报到处",c+" expo registration hall"],sim:[c+"运营商营业厅",c+" carrier store"],hotel:[c+"酒店",c+" hotel"]};var n=m[x.id];if(!n)return "";return ' <a class="nav-link" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword='+encodeURIComponent(n[LANG==="en"?1:0])+'">'+(LANG==="en"?"Navigate ↗":"导航 ↗")+'</a>';}
+
+var TASKS=[
+{id:"visafree",stage:0,title:{zh:"免签资格与停留期限核对",en:"Visa-free eligibility & stay limit check"},desc:{zh:"按国籍与最新政策核对，以官方发布为准",en:"Verify by nationality and latest policy; official announcements prevail"},
+ materials:{zh:"护照（有效期符合要求）、返程机票、住宿证明",en:"Passport (validity), return ticket, accommodation proof"},location:{zh:"国家移民管理局 / 中国领事服务网",en:"National Immigration Administration · Consular Service website"},
+ cond:function(p){return p.visa==="free"||p.visa==="transit";}},
+{id:"visa",stage:0,title:{zh:"签证类型核对",en:"Visa type check"},desc:{zh:"L 签证或免签资格核对，以中国领事服务网为准",en:"Check L visa or visa-free eligibility via the Consular Service website"},
+ materials:{zh:"护照、行程单、住宿与机票预订单",en:"Passport, itinerary, hotel & flight bookings"},location:{zh:"中国驻外使领馆 / 中国领事服务网",en:"Chinese embassy / consulate · Consular Service website"},
+ cond:function(p){return p.visa==="l"||p.visa==="unsure";}},
+{id:"hotel",stage:0,title:{zh:"住宿预订",en:"Accommodation booking"},desc:{zh:"确认酒店可代办住宿登记",en:"Confirm the hotel handles accommodation registration"},
+ materials:{zh:"护照信息、订单确认单",en:"Passport details, booking confirmation"},location:{zh:"酒店 / 预订平台",en:"Hotel · booking platform"},cond:function(){return true;}},
+{id:"pay",stage:0,title:{zh:"保险与支付准备",en:"Insurance & payment preparation"},desc:{zh:"旅行保险、境外卡绑定移动支付",en:"Travel insurance; link overseas card to mobile payment"},
+ materials:{zh:"护照、境外银行卡、保险单",en:"Passport, overseas bank card, insurance policy"},location:{zh:"保险公司 / 支付平台",en:"Insurer · payment apps"},cond:function(){return true;}},
+{id:"plan",stage:0,title:{zh:"行程与预约",en:"Itinerary & bookings"},desc:{zh:"景区预约规则、交通与通讯方案",en:"Attraction booking rules, transport & connectivity plan"},
+ materials:{zh:"护照信息、行程单",en:"Passport details, itinerary"},location:{zh:"景区官方渠道 / 旅行社",en:"Official attraction channels · travel agency"},cond:function(){return true;}},
+{id:"reg",stage:1,title:{zh:"住宿登记",en:"Accommodation registration"},desc:{zh:"酒店代办或自行申报，按当地公安要求",en:"Handled by hotel or self-declared, per local police requirements"},
+ materials:{zh:"护照、签证 / 入境章、住宿证明",en:"Passport, visa / entry stamp, accommodation proof"},location:{zh:"酒店前台 / 居住地派出所",en:"Hotel front desk · local police station"},cond:function(){return true;}},
+{id:"sim",stage:1,title:{zh:"手机卡 / 上网",en:"SIM / internet access"},desc:{zh:"营业厅或 eSIM，实名办理",en:"Carrier store or eSIM, real-name registration"},
+ materials:{zh:"护照",en:"Passport"},location:{zh:"运营商营业厅 / eSIM 平台",en:"Carrier store · eSIM platform"},cond:function(){return true;}},
+{id:"transit",stage:1,title:{zh:"交通卡与支付",en:"Transport card & payment"},desc:{zh:"交通联合卡、移动支付扫码",en:"Transit card, QR-code mobile payment"},
+ materials:{zh:"护照（如需实名）、支付账户",en:"Passport (if real-name required), payment account"},location:{zh:"地铁服务点 / 支付平台",en:"Metro service points · payment apps"},cond:function(){return true;}},
+{id:"ticket",stage:2,title:{zh:"景区预约与票务",en:"Attraction bookings & tickets"},desc:{zh:"实名预约、护照入场核验",en:"Real-name booking, passport check at entry"},
+ materials:{zh:"护照、预约凭证",en:"Passport, booking confirmation"},location:{zh:"景区官方渠道 / 现场售票处",en:"Official channels · on-site ticket office"},cond:function(){return true;}},
+{id:"medical",stage:2,title:{zh:"就医与应急联络",en:"Medical care & emergency contacts"},desc:{zh:"涉外门诊、保险直付、12367 咨询",en:"International clinics, direct insurance billing, 12367 hotline"},
+ materials:{zh:"护照、保险单",en:"Passport, insurance policy"},location:{zh:"涉外医院 / 12367",en:"International hospitals · 12367"},cond:function(){return true;}},
+{id:"tax",stage:3,title:{zh:"离境退税（如适用）",en:"Departure tax refund (if applicable)"},desc:{zh:"按海关与税务要求办理",en:"Follow customs and tax requirements"},
+ materials:{zh:"退税单、发票、未使用商品、护照",en:"Refund form, invoices, unused goods, passport"},location:{zh:"口岸海关 / 退税点",en:"Port customs · refund counter"},cond:function(){return true;}},
+{id:"exit",stage:3,title:{zh:"离境检查",en:"Departure check"},desc:{zh:"护照、停留期限、海关申报",en:"Passport, stay limit, customs declaration"},
+ materials:{zh:"护照、登机牌、申报单（如需）",en:"Passport, boarding pass, declaration form (if needed)"},location:{zh:"口岸",en:"Port of departure"},cond:function(){return true;}}
+];
+
+var profile=null, done={};
+try{var saved=JSON.parse(localStorage.getItem("ig_tour_v1")||"null");if(saved){profile=saved.profile;done=saved.done||{};}}catch(e){}
+function persist(){localStorage.setItem("ig_tour_v1",JSON.stringify({profile:profile,done:done}));}
+
+function heroHTML(){
+  return '<section class="hero"><div class="hero-media"><img src="assets/tourist-bund.jpg" alt=""></div><div class="hero-scrim"></div>'+
+  '<div class="hero-in"><div class="eyebrow">'+esc(t("heroEyebrow"))+'</div><h1>'+esc(t("heroT"))+'</h1><p class="hero-sub">'+esc(t("heroSub"))+'</p></div></section>';
+}
+function noteHTML(key,green){return '<div class="note'+(green?' green':'')+'">'+I(green?'shield':'info')+'<div>'+esc(t(key))+'</div></div>';}
+function agentPanelHTML(){
+  return '<div class="agent-panel no-print">'+I('sparkle')+'<div><h3>'+esc(t("agentPanelT"))+'</h3><p>'+esc(t("agentPanelP"))+'</p></div>'+
+  '<button class="btn" onclick="AgentUI.open()">'+I('chat')+esc(t("startChat"))+'</button></div>';
+}
+function viewHome(){
+  return heroHTML()+
+  '<section class="section"><div class="wrap">'+
+    '<div class="sec-head reveal">'+esc(t("choose"))+'</div>'+
+    '<div class="side-grid">'+
+      '<a class="side-card reveal" href="#/client">'+I('users')+'<div class="who">'+esc(t("cWho"))+'</div><h3>'+esc(t("cTitle"))+'</h3><p>'+esc(t("cDesc"))+'</p><ul>'+
+        T[LANG].cList.map(function(x){return '<li>'+I('check')+esc(x)+'</li>';}).join('')+'</ul><span class="side-go">'+esc(t("cGo"))+I('right')+'</span></a>'+
+      '<a class="side-card reveal" href="#/org">'+I('org')+'<div class="who">'+esc(t("bWho"))+'</div><h3>'+esc(t("bTitle"))+'</h3><p>'+esc(t("bDesc"))+'</p><ul>'+
+        T[LANG].bList.map(function(x){return '<li>'+I('check')+esc(x)+'</li>';}).join('')+'</ul><span class="side-go">'+esc(t("bGo"))+I('right')+'</span></a>'+
+    '</div>'+
+    '<div class="trust-row reveal"><div>'+I('shield')+esc(t("trust1"))+'</div><div>'+I('globe')+esc(t("trust2"))+'</div><div>'+I('chat')+esc(t("trust3"))+'</div><div>'+I('lock')+esc(t("trust4"))+'</div></div>'+
+    agentPanelHTML()+
+  '</div></section>';
+}
+function fieldHTML(id,label,inner){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label>'+inner+'</div>';}
+function selHTML(id,opts,val){return '<select id="'+id+'">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===val?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';}
+function viewClient(){
+  var p=profile||{country:"FR",style:"free",city:"上海",date:"2027-03-10",visa:"free",stay:"3"};
+  var countries=COUNTRIES.map(function(c){return [c[0],LANG==="en"?c[2]:c[1]];});
+  var cities=CITIES.map(function(c){return [c[0],LANG==="en"?c[2]:c[1]];});
+  var styles=[["free",t("stFree")],["tour",t("stTour")]];
+  var visas=[["free",t("vFree")],["transit",t("vTransit")],["l",t("vL")],["unsure",t("vUnsure")]];
+  var form='<div class="form-card reveal no-print"><div class="form-grid">'+
+    fieldHTML("fCountry",t("fCountry"),selHTML("fCountry",countries,p.country))+
+    fieldHTML("fStyle",t("fStyle"),selHTML("fStyle",styles,p.style))+
+    fieldHTML("fCity",t("fCity"),selHTML("fCity",cities,p.city))+
+    fieldHTML("fDate",t("fDate"),'<input type="date" id="fDate" value="'+esc(p.date)+'">')+
+    fieldHTML("fVisa",t("fVisa"),selHTML("fVisa",visas,p.visa))+
+    fieldHTML("fStay",t("fStay"),'<input type="number" id="fStay" min="1" max="365" value="'+esc(p.stay)+'">')+
+    '</div><div class="form-foot"><button class="btn btn-primary" onclick="App.generate()">'+I('sparkle')+esc(t("generate"))+'</button>'+
+    (profile?'<button class="btn btn-ghost" onclick="App.print()">'+I('print')+esc(t("print"))+'</button><button class="btn btn-ghost" onclick="AgentUI.open()">'+I('chat')+esc(t("toAgent"))+'</button>':'')+
+    '</div></div>';
+  var list="";
+  if(profile){
+    var tasks=TASKS.filter(function(x){return x.cond(profile);});
+    var nDone=tasks.filter(function(x){return done[x.id];}).length;
+    var pct=Math.round(nDone/tasks.length*100);
+    var styleLabel={free:t("stFree"),tour:t("stTour")}[profile.style];
+    var visaLabel={free:t("vFree"),transit:t("vTransit"),l:t("vL"),unsure:t("vUnsure")}[profile.visa];
+    list='<div class="persona reveal"><span>'+esc(countryName(profile.country))+'</span><span>'+esc(styleLabel)+'</span><span>'+esc(cityName(profile.city))+'</span><span>'+esc(profile.date)+'</span><span>'+esc(visaLabel)+'</span><span>'+esc(profile.stay)+(LANG==="en"?" days":" 天")+'</span></div>'+
+    '<div class="prog reveal"><b>'+esc(t("progress"))+'</b><span class="bar"><i style="width:'+pct+'%"></i></span><span>'+nDone+'/'+tasks.length+' '+esc(t("done"))+'</span></div>'+
+    '<div class="stage-grid">'+[0,1,2,3].map(function(s){
+      var st=tasks.filter(function(x){return x.stage===s;});
+      return '<div class="stage s'+s+' reveal"><div class="stage-head">'+esc(t("s"+s))+'<small>'+esc(t("s"+s+"tag"))+'</small></div>'+
+        st.map(function(x){
+          var isDone=!!done[x.id];
+          return '<div class="task'+(isDone?' done':'')+'" id="task-'+x.id+'">'+
+            '<div class="task-row" onclick="App.toggleDetail(\''+x.id+'\')"><input type="checkbox"'+(isDone?' checked':'')+' onclick="event.stopPropagation();App.toggle(\''+x.id+'\')" aria-label="'+esc(L(x.title))+'">'+
+            '<div><b>'+esc(L(x.title))+'</b><span class="sub">'+esc(L(x.desc))+'</span></div></div>'+
+            '<div class="task-detail"><p><b>'+esc(t("materials"))+'：</b>'+esc(L(x.materials))+'</p><p><b>'+esc(t("location"))+'：</b>'+esc(L(x.location))+navHTML(x,p)+'</p><p><b>'+esc(t("deadline"))+'：</b>'+esc(t("deadlineNote"))+'</p><span class="src">'+I('shield')+esc(t("srcPh"))+'</span></div></div>';
+        }).join('')+'</div>';
+    }).join('')+'</div>';
+  }
+  return '<div class="wrap crumb no-print"><a href="#/">InboundGo</a> / <span>'+esc(t("clientHead"))+'</span></div>'+
+  '<section class="section"><div class="wrap">'+
+    '<div class="sec-head reveal">'+esc(t("clientHead"))+'</div>'+
+    '<h2 class="sec-title reveal">'+esc(t("clientT"))+'</h2><p class="sec-lead reveal">'+esc(t("clientLead"))+'</p>'+
+    form+'<div style="height:24px"></div>'+list+agentPanelHTML()+
+  '</div></section>';
+}
+var ROSTER=[
+  {name:{zh:"法国团 A（12 人）",en:"France group A (12 pax)"},id:{zh:"免签 · 3 天",en:"Visa-free · 3 days"},st:"doing",prog:{zh:"行前包已发送",en:"Pre-departure pack sent"}},
+  {name:{zh:"Dupont（法国）",en:"Dupont (FR)"},id:{zh:"免签 · 自由行",en:"Visa-free · independent"},st:"done",prog:{zh:"住宿登记已完成",en:"Registration completed"}},
+  {name:{zh:"Kim（韩国）",en:"Kim (KR)"},id:{zh:"免签 · 过境",en:"Visa-free · transit"},st:"todo",prog:{zh:"材料清单待确认",en:"Document list pending"}},
+  {name:{zh:"Smith（美国）",en:"Smith (US)"},id:{zh:"L 签证 · 团队",en:"L visa · group"},st:"doing",prog:{zh:"景区预约待确认",en:"Attraction booking pending"}},
+  {name:{zh:"Tanaka（日本）",en:"Tanaka (JP)"},id:{zh:"免签 · 自由行",en:"Visa-free · independent"},st:"done",prog:{zh:"全部事项完成",en:"All tasks completed"}}
+];
+function viewOrg(){
+  var pill={done:t("pillDone"),doing:t("pillDoing"),todo:t("pillTodo")};
+  return '<div class="wrap crumb no-print"><a href="#/">InboundGo</a> / <span>'+esc(t("orgHead"))+'</span></div>'+
+  '<section class="section"><div class="wrap">'+
+    '<div class="sec-head reveal">'+esc(t("orgHead"))+'</div>'+
+    '<h2 class="sec-title reveal">'+esc(t("orgT"))+'</h2><p class="sec-lead reveal">'+esc(t("orgLead"))+'</p>'+
+    '<div class="stats reveal"><div class="stat"><div class="n">12</div><div class="l">'+esc(t("stat1"))+'</div></div><div class="stat"><div class="n">86</div><div class="l">'+esc(t("stat2"))+'</div></div><div class="stat"><div class="n">91%</div><div class="l">'+esc(t("stat3"))+'</div></div><div class="stat warn"><div class="n">5</div><div class="l">'+esc(t("stat4"))+'</div></div></div>'+
+    '<div class="toolbar reveal no-print"><button class="btn btn-ghost btn-sm" onclick="App.toast(\'imported\')">'+I('users')+esc(t("import"))+'</button><button class="btn btn-primary btn-sm" onclick="App.genPack(0)">'+I('sparkle')+esc(t("genPack"))+'</button><button class="btn btn-ghost btn-sm" onclick="App.toast(\'exported\')">'+I('doc')+esc(t("exportAudit"))+'</button></div>'+
+    '<table class="mock-table reveal"><thead><tr><th>'+esc(t("thName"))+'</th><th>'+esc(t("thIdentity"))+'</th><th>'+esc(t("thProgress"))+'</th><th>'+esc(t("thAction"))+'</th></tr></thead><tbody>'+
+      ROSTER.map(function(r,i){return '<tr><td>'+esc(L(r.name))+'</td><td>'+esc(L(r.id))+'</td><td><span class="pill '+r.st+'">'+pill[r.st]+'</span> · '+esc(L(r.prog))+'</td><td><button class="linklike" onclick="App.genPack('+i+')">'+esc(t("viewPack"))+'</button></td></tr>';}).join('')+
+    '</tbody></table>'+
+    '<div class="sec-head reveal" style="margin-top:32px">'+esc(t("boardTitle"))+'</div>'+
+    '<div class="board reveal">'+[["s0",88],["s1",91],["s2",57],["s3",22]].map(function(b){
+      return '<div class="b"><h5>'+esc(t(b[0]))+'</h5><div class="bar"><i style="width:'+b[1]+'%"></i></div><span>'+b[1]+'%</span></div>';
+    }).join('')+'</div>'+
+    '<div class="audit reveal"><h4>'+esc(t("auditTitle"))+'</h4><ul>'+
+      (LANG==="en"?[
+        ["2026-11-26 10:05","Front desk completed registration for 8 FIT guests (sample)"],
+        ["2026-11-25 18:20","Reception packs sent to France group A (12 pax, bilingual)"],
+        ["2026-11-25 09:12","Reminder: Kim's document list pending confirmation"],
+        ["2026-11-24 14:02","Roster imported: 12 groups / 86 FITs (sample)"]
+      ]:[
+        ["2026-11-26 10:05","前台完成 8 名散客住宿登记（示例）"],
+        ["2026-11-25 18:20","法国团 A（12 人）接待任务包已发送（中英双语）"],
+        ["2026-11-25 09:12","提醒：Kim 材料清单待确认"],
+        ["2026-11-24 14:02","名单导入：团队 12 / 散客 86（示例）"]
+      ]).map(function(a){return '<li><time>'+a[0]+'</time><span>'+esc(a[1])+'</span></li>';}).join('')+
+    '</ul></div>'+agentPanelHTML()+
+  '</div></section>';
+}
+
+window.App={
+  generate:function(){
+    profile={country:document.getElementById("fCountry").value,style:document.getElementById("fStyle").value,city:document.getElementById("fCity").value,date:document.getElementById("fDate").value,visa:document.getElementById("fVisa").value,stay:document.getElementById("fStay").value};
+    done={};persist();render();
+  },
+  toggle:function(id){done[id]=!done[id];persist();var el=document.getElementById("task-"+id);if(el)el.classList.toggle("done",done[id]);
+    var tasks=TASKS.filter(function(x){return x.cond(profile);});var n=tasks.filter(function(x){return done[x.id];}).length;
+    var bar=document.querySelector(".prog .bar i");if(bar)bar.style.width=Math.round(n/tasks.length*100)+"%";
+    var lab=document.querySelector(".prog span:last-child");if(lab)lab.textContent=n+"/"+tasks.length+" "+t("done");},
+  toggleDetail:function(id){var el=document.getElementById("task-"+id);if(el)el.classList.toggle("open");},
+  print:function(){window.print();},
+  toast:function(key){var el=document.getElementById("toast");el.textContent=t(key);el.classList.add("show");setTimeout(function(){el.classList.remove("show");},2400);},
+  genPack:function(i){
+    var r=ROSTER[i];
+    document.getElementById("modalTitle").textContent=t("packTitle");
+    var zhPack='<h4>接待任务包 · '+esc(L(r.name))+'</h4><div class="meta">'+esc(L(r.id))+' · 上海 · 示例</div>'+
+      '<h5>行前准备</h5><ul><li>免签资格与停留期限核对（以官方发布为准）</li><li>住宿预订（确认酒店可代办住宿登记）</li><li>保险与支付准备</li><li>行程与景区预约</li></ul>'+
+      '<h5>入境后</h5><ul><li>住宿登记（酒店代办或自行申报）</li><li>手机卡 / 上网</li><li>交通卡与支付</li></ul>'+
+      '<h5>停留期间 / 离境</h5><ul><li>景区预约与票务、就医与应急联络（12367）</li><li>离境退税（如适用）、离境检查</li></ul>'+
+      '<div class="ai-mark">AI 生成，待人工复核</div>';
+    var enPack='<h4>Reception pack · '+esc(L(r.name))+'</h4><div class="meta">'+esc(L(r.id))+' · Shanghai · sample</div>'+
+      '<h5>Before departure</h5><ul><li>Visa-free eligibility & stay limit check (official announcements prevail)</li><li>Accommodation booking (confirm registration handling)</li><li>Insurance & payment preparation</li><li>Itinerary & attraction bookings</li></ul>'+
+      '<h5>On arrival</h5><ul><li>Accommodation registration (hotel or self-declared)</li><li>SIM / internet access</li><li>Transport card & payment</li></ul>'+
+      '<h5>During stay / departure</h5><ul><li>Attraction tickets, medical & emergency contacts (12367)</li><li>Departure tax refund (if applicable), departure check</li></ul>'+
+      '<div class="ai-mark">AI-generated, pending human review · production items cite official sources with verification dates</div>';
+    document.getElementById("modalBody").innerHTML=
+      '<div class="pack-tabs"><button class="'+(LANG==="zh"?"on":"")+'" onclick="App.packTab(this,\'zh\')">中文</button><button class="'+(LANG==="en"?"on":"")+'" onclick="App.packTab(this,\'en\')">English</button></div>'+
+      '<div class="pack" id="packZh" style="display:'+(LANG==="zh"?"block":"none")+'">'+zhPack+'</div>'+
+      '<div class="pack" id="packEn" style="display:'+(LANG==="en"?"block":"none")+'">'+enPack+'</div>';
+    document.getElementById("modalMask").classList.add("show");
+    App.toast("packGen");
+  },
+  packTab:function(btn,lang){
+    btn.parentNode.querySelectorAll("button").forEach(function(b){b.classList.remove("on");});btn.classList.add("on");
+    document.getElementById("packZh").style.display=lang==="zh"?"block":"none";
+    document.getElementById("packEn").style.display=lang==="en"?"block":"none";
+  }
+};
+window.closeModal=function(){document.getElementById("modalMask").classList.remove("show");};
+
+var ROUTES={"":viewHome,"/":viewHome,"/client":viewClient,"/org":viewOrg};
+function render(){
+  var h=(location.hash||"#/").slice(1);
+  document.getElementById("app").innerHTML=(ROUTES[h]||viewHome)();
+  document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=t(el.getAttribute("data-t"));});
+  document.documentElement.lang=LANG==="en"?"en":"zh";
+  window.scrollTo(0,0);
+  var els=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(e){io.observe(e);});}
+  else els.forEach(function(e){e.classList.add("in");});
+}
+document.getElementById("langs").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  LANG=b.getAttribute("data-lang");localStorage.setItem("ig_tour_lang",LANG);
+  document.querySelectorAll("#langs button").forEach(function(x){x.classList.toggle("on",x===b);});
+  render();
+});
+window.addEventListener("hashchange",render);
+render();
+
+window.AgentUI={
+  open:function(){
+    var body=document.getElementById("drawerBody"),url=window.INBOUNDGO_AGENT_URL;
+    if(url){body.innerHTML='<iframe src="'+esc(url)+'" title="InboundGo agent" allow="microphone"></iframe><a class="drawer-ext" href="'+esc(url)+'" target="_blank" rel="noopener">'+(document.documentElement.lang==="en"?"Open in new tab ↗":"新窗口打开 ↗")+'</a>';}
+    else{body.innerHTML='<div class="agent-ph">'+I('sparkle')+'<h4>'+esc(t("agentPhT"))+'</h4><p>'+esc(t("agentPhP"))+'</p><code>window.INBOUNDGO_AGENT_URL = "https://…";</code><p style="margin-top:16px">'+esc(t("agentPhP2"))+'</p><p>'+esc(t("agentPhP3"))+'</p></div>';}
+    document.body.classList.add("agent-open");
+  },
+  close:function(){document.body.classList.remove("agent-open");}
+};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){AgentUI.close();closeModal();}});
+
+})();
+</script>
+<script>(function(){if(/embed=1/.test(location.search)||/embed=1/.test(location.hash)){document.documentElement.classList.add("embedded");}})();</script>
+</body>
+</html>

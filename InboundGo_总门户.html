@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InboundGo · 来华入境通 — 总门户</title>
+<meta name="description" content="面向来华留学生、商务客与游客的入境事务助手总门户：客户端按阶段办手续，机构端批量生成接待任务包。每条建议附官方政策来源与核对日期。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* =========================================================================
+   InboundGo 总门户 · 沿用教育端设计系统 v4（墨绿 × 暖米 × 珊瑚）
+   ========================================================================= */
+:root{
+  --pine-950:#071F1B;--pine-900:#0A2A23;--pine-800:#0F3A2F;--pine-700:#14503F;
+  --pine-600:#1B5E47;--pine-500:#2E7D5B;--pine-200:#BFDCCB;--pine-100:#E1EEE5;--pine-050:#F0F6F1;
+  --cream-050:#FBF8F1;--cream-100:#F6F0E3;--cream-200:#EDE5D3;
+  --coral-600:#CE5738;--coral-500:#E07A5F;--coral-400:#EB9A81;--coral-100:#FBE9E2;
+  --gold-500:#C2A14E;--gold-100:#F4EDDA;
+  --ink-900:#161D1A;--ink-700:#37443F;--ink-600:#4F5D57;--ink-500:#6C7B74;--ink-400:#8C9A92;--ink-200:#D6DED8;
+  --bg:#FBF8F1;--surface:#FFFFFF;--surface-2:#F7F3E8;
+  --line:#E9E2D2;--line-strong:#DAD2BD;
+  --font-sans:"Inter","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;--sp-12:48px;--sp-16:64px;
+  --r-sm:12px;--r-md:16px;--r-lg:22px;--r-xl:32px;--r-full:999px;
+  --sh-2:0 2px 6px rgba(70,56,30,.06),0 10px 26px rgba(70,56,30,.07);
+  --sh-3:0 8px 24px rgba(70,56,30,.09),0 2px 8px rgba(70,56,30,.05);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --maxw:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink-900);font-family:var(--font-sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--pine-700)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ico{display:inline-flex;width:18px;height:18px;flex:0 0 18px}
+.ico svg{width:100%;height:100%}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.97);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px);height:64px;display:flex;align-items:center;gap:var(--sp-6)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--pine-800);font-weight:700}
+.brand .ico{width:26px;height:26px;color:var(--pine-700)}
+.brand small{font-weight:500;color:var(--ink-500);font-size:.8rem;margin-left:2px}
+.nav{display:flex;gap:var(--sp-5);margin-left:auto}
+.nav a{text-decoration:none;color:var(--ink-600);font-size:.92rem;font-weight:500;padding:6px 2px;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--pine-700)}
+.nav a.on{color:var(--pine-700);border-bottom-color:var(--coral-500);font-weight:700}
+.btn-ai{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;background:var(--pine-700);color:#fff;font-weight:650;font-size:.88rem;border-radius:var(--r-full);padding:9px 18px;font-family:inherit;transition:background .2s var(--ease)}
+.btn-ai:hover{background:var(--pine-600)}
+@media(max-width:760px){.nav{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,20,0) 34%,rgba(8,24,20,.42) 66%,rgba(7,20,17,.9) 100%)}
+.hero-in{position:relative;z-index:2;min-height:min(66vh,660px);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--sp-16) clamp(28px,8vw,104px) var(--sp-10)}
+.hero-in .eyebrow{color:var(--coral-400);margin-bottom:var(--sp-4)}
+.hero-in h1{color:#fff;font-family:var(--font-serif);font-weight:600;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.16;letter-spacing:.01em;max-width:22ch;margin:0;text-shadow:0 3px 22px rgba(0,0,0,.45)}
+.hero-sub{color:rgba(255,255,255,.86);max-width:56ch;margin:var(--sp-4) 0 0;font-size:clamp(.95rem,1.3vw,1.08rem)}
+.hero.mini .hero-in{min-height:min(42vh,400px)}
+
+/* ---------- 通用节 ---------- */
+.section{padding:var(--sp-12) 0}
+.section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:center;gap:10px;color:var(--ink-500);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 var(--sp-6)}
+.sec-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-title{font-family:var(--font-serif);font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.24;margin:0 0 var(--sp-3);color:var(--ink-900)}
+.sec-lead{color:var(--ink-600);max-width:64ch;margin:0 0 var(--sp-8)}
+
+/* ---------- 三大客群卡 ---------- */
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-5)}
+.aud-card{position:relative;display:block;text-decoration:none;color:inherit;background:#fdfcf9;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+.aud-card:hover{border-color:var(--pine-500);box-shadow:0 18px 36px -22px rgba(20,80,63,.32);transform:translateY(-3px)}
+.aud-thumb{position:relative;margin:0;overflow:hidden}
+.aud-thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transform:scale(1.01);transition:transform .65s var(--ease)}
+.aud-card:hover .aud-thumb img{transform:scale(1.07)}
+.aud-badge{position:absolute;top:12px;left:12px;z-index:2;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:4px 12px;border-radius:var(--r-full);color:#fff}
+.aud-badge.full{background:var(--pine-700)}
+.aud-badge.demo{background:var(--coral-600)}
+.aud-num{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--pine-500);padding:var(--sp-4) var(--sp-5) 0}
+.aud-card h3{font-size:1.12rem;margin:8px var(--sp-5) 5px;color:var(--ink-900)}
+.aud-card p{font-size:.86rem;color:var(--ink-500);margin:0 var(--sp-5);line-height:1.55}
+.aud-go{display:inline-flex;align-items:center;gap:6px;margin:var(--sp-3) var(--sp-5) var(--sp-5);font-size:.82rem;font-weight:650;color:var(--pine-600)}
+.aud-go .ico{width:15px;height:15px;transition:transform .3s var(--ease)}
+.aud-card:hover .aud-go .ico{transform:translateX(4px)}
+@media(max-width:880px){.aud-grid{grid-template-columns:1fr}}
+
+/* ---------- 双端选择 ---------- */
+.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5)}
+.side-card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-8);transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+.side-card:hover{border-color:var(--pine-500);box-shadow:var(--sh-3);transform:translateY(-3px)}
+.side-card .ico{width:34px;height:34px;color:var(--pine-700);margin-bottom:var(--sp-4)}
+.side-card h3{font-family:var(--font-serif);font-size:1.35rem;margin:0 0 var(--sp-2)}
+.side-card .who{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--coral-600);margin-bottom:var(--sp-3)}
+.side-card p{color:var(--ink-600);font-size:.92rem;margin:0 0 var(--sp-4)}
+.side-card ul{list-style:none;margin:0 0 var(--sp-5);padding:0;display:flex;flex-direction:column;gap:8px}
+.side-card li{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;color:var(--ink-700)}
+.side-card li .ico{width:16px;height:16px;color:var(--coral-500);margin:3px 0 0}
+.side-go{display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--pine-700);font-size:.92rem}
+@media(max-width:760px){.side-grid{grid-template-columns:1fr}}
+
+/* ---------- 提示条 / 信任带 ---------- */
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--gold-100);border:1px solid #EADFC2;border-radius:var(--r-sm);padding:var(--sp-4) var(--sp-5);font-size:.88rem;color:#6B5416;margin:var(--sp-6) 0 0}
+.note .ico{color:var(--gold-500);margin-top:3px}
+.note.green{background:var(--pine-050);border-color:var(--pine-200);color:var(--pine-800)}
+.note.green .ico{color:var(--pine-600)}
+.trust-row{display:flex;flex-wrap:wrap;gap:var(--sp-4) var(--sp-8);padding:var(--sp-8) 0}
+.trust-row div{display:flex;align-items:center;gap:9px;font-size:.88rem;color:var(--ink-600)}
+.trust-row .ico{color:var(--pine-600)}
+
+/* ---------- 任务时间轴（演示视图） ---------- */
+.persona{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--sp-6)}
+.persona span{background:var(--pine-100);color:var(--pine-800);border-radius:var(--r-full);font-size:.8rem;font-weight:600;padding:5px 14px}
+.stage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.stage-head{padding:var(--sp-4) var(--sp-5);color:#fff;font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:8px}
+.stage-head small{font-weight:500;opacity:.8;font-size:.72rem;margin-left:auto}
+.stage:nth-child(1) .stage-head{background:var(--pine-700)}
+.stage:nth-child(2) .stage-head{background:var(--coral-600)}
+.stage:nth-child(3) .stage-head{background:var(--pine-600)}
+.stage:nth-child(4) .stage-head{background:var(--ink-500)}
+.task{padding:var(--sp-3) var(--sp-5);border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.task b{display:block;font-size:.88rem;color:var(--ink-900);line-height:1.4}
+.task span{display:block;font-size:.78rem;color:var(--ink-500);line-height:1.5;margin-top:2px}
+.task .src{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;color:var(--pine-600);background:var(--pine-050);border-radius:6px;padding:2px 8px;margin-top:6px}
+.task .src .ico{width:11px;height:11px}
+@media(max-width:980px){.stage-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stage-grid{grid-template-columns:1fr}}
+
+/* ---------- 机构端流程 ---------- */
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);margin-bottom:var(--sp-6)}
+.flow-step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-6)}
+.flow-step .n{font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--coral-600)}
+.flow-step h4{margin:6px 0 6px;font-size:1.02rem}
+.flow-step p{margin:0;font-size:.86rem;color:var(--ink-500)}
+.mock-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;font-size:.86rem}
+.mock-table th{background:var(--pine-050);color:var(--pine-800);text-align:left;font-size:.78rem;letter-spacing:.04em;padding:10px 16px;border-bottom:1px solid var(--line)}
+.mock-table td{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--ink-700)}
+.mock-table tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:var(--r-full);padding:2px 10px}
+.pill.done{background:var(--pine-100);color:var(--pine-700)}
+.pill.doing{background:var(--coral-100);color:var(--coral-600)}
+.pill.todo{background:var(--cream-200);color:var(--ink-600)}
+@media(max-width:760px){.flow-grid{grid-template-columns:1fr}}
+
+/* ---------- 智能体嵌入面板 & 抽屉 ---------- */
+.agent-panel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-5);background:linear-gradient(140deg,var(--pine-800),var(--pine-950));border-radius:var(--r-lg);padding:var(--sp-8);color:#fff;margin-top:var(--sp-8)}
+.agent-panel .ico{width:36px;height:36px;color:var(--coral-400)}
+.agent-panel h3{font-family:var(--font-serif);margin:0 0 4px;font-size:1.25rem}
+.agent-panel p{margin:0;color:rgba(255,255,255,.75);font-size:.88rem;max-width:52ch}
+.agent-panel .btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--coral-500);color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:650;font-size:.92rem;border-radius:var(--r-full);padding:12px 24px;transition:background .2s var(--ease),transform .2s var(--ease)}
+.agent-panel .btn:hover{background:var(--coral-600);transform:translateY(-2px)}
+.fab{position:fixed;right:26px;bottom:26px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:var(--pine-700);color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:650;font-size:.9rem;border-radius:var(--r-full);padding:13px 22px;box-shadow:0 16px 36px -14px rgba(7,31,27,.6);transition:background .2s var(--ease),transform .2s var(--ease)}
+.fab:hover{background:var(--pine-600);transform:translateY(-2px)}
+.drawer-mask{position:fixed;inset:0;z-index:70;background:rgba(7,20,17,.45);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(1200px,96vw);background:var(--bg);box-shadow:-20px 0 60px rgba(7,31,27,.3);transform:translateX(102%);transition:transform .3s var(--ease);display:flex;flex-direction:column}
+body.agent-open .drawer-mask{opacity:1;pointer-events:auto}
+body.agent-open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line);background:var(--surface)}
+.drawer-head .ico{color:var(--pine-700);width:22px;height:22px}
+.drawer-head b{font-size:.98rem}
+.drawer-head small{color:var(--ink-500);font-size:.74rem;display:block}
+.drawer-close{margin-left:auto;border:0;background:none;cursor:pointer;color:var(--ink-500);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.drawer-close:hover{background:var(--cream-100);color:var(--ink-900)}
+.drawer-body{flex:1;overflow:auto;position:relative}
+.drawer-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drawer-ext{position:absolute;right:14px;bottom:14px;z-index:6;background:var(--pine-700);color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(7,31,27,.35)}
+.agent-ph{padding:var(--sp-8) var(--sp-6);text-align:center;color:var(--ink-600)}
+.agent-ph .ico{width:44px;height:44px;color:var(--pine-500);margin-bottom:var(--sp-4)}
+.agent-ph h4{font-family:var(--font-serif);color:var(--ink-900);margin:0 0 var(--sp-3);font-size:1.15rem}
+.agent-ph p{font-size:.88rem;margin:0 0 var(--sp-4);text-align:left}
+.agent-ph code{display:block;text-align:left;background:var(--pine-950);color:#BFDCCB;font-size:.76rem;border-radius:var(--r-sm);padding:var(--sp-4);overflow:auto;line-height:1.6}
+
+/* ---------- 页脚 / 面包屑 / 动效 ---------- */
+.crumb{padding:var(--sp-4) 0 0;font-size:.84rem;color:var(--ink-500)}
+.crumb a{color:var(--pine-600);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:var(--sp-8) 0;margin-top:var(--sp-12)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-8);font-size:.8rem;color:var(--ink-500)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+.langbtn{margin-left:6px;border:1px solid var(--line);background:transparent;color:var(--ink-700);font:600 12px/1 var(--font-sans);letter-spacing:.06em;padding:8px 12px;border-radius:999px;cursor:pointer;transition:.2s}
+.langbtn:hover{background:var(--cream-100);color:var(--ink-900)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V12C6 7.5 8.5 4.5 12 4.5C15.5 4.5 18 7.5 18 12V20" stroke-width="2.4"/><path d="M8.5 14L11 16.5L15 11" stroke="#CE5738" stroke-width="2.4"/></svg></span>
+      InboundGo<small>来华入境通</small>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-nav="home">首页</a>
+      <a href="#/students" data-nav="students">留学生</a>
+      <a href="InboundGo_商务客.html" data-nav="business">商务客</a>
+      <a href="InboundGo_游客.html" data-nav="tourist">游客</a>
+      <a href="InboundGo_路演展示.html" data-nav="show">关于我们</a>
+    </nav>
+    <button class="langbtn" id="langBtn" onclick="IBG.toggleLang()">EN</button>
+    <button class="btn-ai" onclick="AgentUI.open()">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.3-4.1A7.5 7.5 0 1 1 20 12z"/></svg></span>
+      问 AI 助手
+    </button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <span>InboundGo · 来华入境通</span>
+    <span>© 2026 InboundGo</span>
+  </div>
+</footer>
+
+<button class="fab" onclick="AgentUI.open()">
+  <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg></span>
+  AI 助手
+</button>
+
+<div class="drawer-mask" onclick="AgentUI.close()"></div>
+<aside class="drawer" aria-label="AI 助手">
+  <div class="drawer-head">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg></span>
+    <div><b>InboundGo 智能体</b><small>每条建议附政策来源与核对日期 · 无来源不硬答</small></div>
+    <button class="drawer-close" onclick="AgentUI.close()" aria-label="关闭">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script type="application/json" id="i18nEn">{"分阶段任务清单与材料模板":"Phased task checklists and document templates","多语种指引，术语经过回译校验":"Multilingual guidance, terminology back-translated and checked","每条附官方来源与核对日期":"Every item cites an official source and verification date","名单导入，一键生成入境事务包":"Import the roster, generate an arrival pack in one click","进度看板与到期提醒":"Progress board with due-date reminders","操作留痕，审计记录可导出":"Action trail kept, audit records exportable","按时间轴排好的任务清单":"Task checklist ordered by timeline","材料模板与多语种指引":"Document templates and multilingual guidance","名单导入，批量生成接待任务包":"Import the roster, bulk-generate host task packs","合规留痕与审计导出":"Compliance trail and audit export","签证、报到、居留、保险、就医、支付":"Visa, registration, residence, insurance, healthcare, payments","十三语种界面与政策术语对齐":"13-language interface with aligned policy terminology","每条政策附官方来源与更新时间":"Every policy item cites its official source and update date","国别指南与行前清单一键生成":"Country guides and pre-departure checklists in one click","新生批次进度看板":"New-student batch progress board","校本流程（中山大学试点）":"Campus process (Sun Yat-sen University pilot)","edu/index.html":"edu/index.html","来源：官方知识库接入后逐条标注":"Source: cited item by item after connecting the official knowledge base","入境商务客":"Business visitor to China","参展采购那些事，跟着做就行":"Exhibiting and sourcing: just follow the steps","签证核对、邀请函、住宿登记、展会证件、支付退税——按行程排好顺序，每条附官方来源。":"Visa checks, invitation letters, hotel registration, expo badges, payment and tax refund — ordered by itinerary, each citing an official source.","商务客 · 客户端":"Business visitor · Client","参展 / 采购 / 商务拜访":"Exhibiting / Sourcing / Business visits","示例身份：德国护照":"Sample profile: German passport","来华目的：广交会采购":"Purpose: sourcing at Canton Fair","入境城市：广州":"Entry city: Guangzhou","停留：7 天（示例）":"Stay: 7 days (sample)","行前准备":"Before departure","入境前":"Before entry","签证类型核对":"Visa category check","M / F / 免签资格，以中国领事服务网为准":"M / F / visa-free eligibility, per the Chinese consular service portal","邀请函与展会注册":"Invitation letter and expo registration","主办方邀请函、采购商注册凭证":"Organiser invitation, buyer registration voucher","住宿预订":"Accommodation booking","酒店或公寓，确认能否代办住宿登记":"Hotel or apartment: confirm they can file your stay registration","保险与材料清单":"Insurance and document checklist","护照、照片、行程单、保险单":"Passport, photos, itinerary, insurance policy","入境后":"After entry","抵达当日":"Arrival day","住宿登记":"Stay registration","酒店代办或自行申报，按当地公安要求":"Hotel-assisted or self-declared, per local police requirements","手机卡与移动支付":"SIM card and mobile payment","营业厅实名办理、绑定境外卡":"Real-name activation at a carrier store, link a foreign card","展会证件领取":"Collecting your expo badge","凭注册凭证与护照现场领取":"Bring your registration voucher and passport on site","停留期间":"During your stay","展会期间":"At the show","展会日程与翻译材料":"Expo schedule and translated materials","展位图、论坛日程、多语种合同模板":"Floor plan, forum agenda, multilingual contract templates","商务票据与发票":"Business receipts and invoices","采购凭证、发票与退税资格核对":"Purchase vouchers, invoices, tax-refund eligibility","停留延期评估":"Extension assessment","如需延期，提前向出入境咨询":"If you need to extend, consult immigration in advance","离境":"Departure","返程前":"Before flying out","离境退税":"Departure tax refund","如适用，按海关与税务要求办理":"Where applicable, follow customs and tax requirements","证件与物品检查":"Document and baggage check","护照、签证有效期、海关申报":"Passport, visa validity, customs declaration","会展机构 · 机构端":"Expo organisations · Institution side","展会平台 / 会展企业 / 主办机构":"Expo platforms / exhibition companies / organisers","导入名单":"Import roster","展商 / 买家名单批量导入，按国籍与签证类型分组":"Bulk-import exhibitor and buyer lists, grouped by nationality and visa type","生成入境事务包":"Generate arrival packs","一键生成多语种行前指南、材料清单与现场求助卡":"One click: multilingual pre-departure guides, checklists and on-site help cards","进度与审计":"Progress and audit","完成进度看板、到期提醒、操作留痕可导出":"Completion board, due-date reminders, exportable action trail","Müller（德国）":"Müller (Germany)","M 签证 · 采购":"M visa · Sourcing","行前包已发送":"Pre-departure pack sent","Tanaka（日本）":"Tanaka (Japan)","免签 · 观展":"Visa-free · Visiting","住宿登记已完成":"Stay registration completed","Silva（巴西）":"Silva (Brazil)","M 签证 · 参展":"M visa · Exhibiting","材料清单待确认":"Checklist pending confirmation","来华游客":"Inbound tourists","游中国那些事，跟着做就行":"Traveling in China: just follow the steps","免签资格、住宿登记、支付通讯、景区预约、离境退税——按旅程排好顺序，每条附官方来源。":"Visa-free eligibility, stay registration, payments and connectivity, attraction booking, departure tax refund — ordered by journey, each citing an official source.","游客 · 客户端":"Tourist · Client","自由行 / 团队游 / 过境游":"Independent / Group / Transit","示例身份：法国护照":"Sample profile: French passport","来华目的：旅游":"Purpose: tourism","入境城市：上海":"Entry city: Shanghai","停留：3 天（示例）":"Stay: 3 days (sample)","免签资格与停留期限核对":"Visa-free eligibility and permitted stay","按国籍与最新政策，以官方发布为准":"Per nationality and the latest policy, based on official releases","确认酒店可代办住宿登记":"Confirm the hotel can file your stay registration","保险与支付准备":"Insurance and payment setup","旅行保险、境外卡绑定移动支付":"Travel insurance, link a foreign card to mobile payment","行程与预约":"Itinerary and bookings","景区预约规则、交通与通讯方案":"Attraction booking rules, transport and connectivity options","手机卡 / 上网":"SIM card / internet","营业厅或 eSIM，实名办理":"Carrier store or eSIM, real-name activation","交通卡与支付":"Transit card and payments","交通联合卡、移动支付扫码":"City transit card, mobile payment QR","游览期间":"While touring","景区预约与票务":"Attraction booking and tickets","实名预约、护照入场核验":"Real-name booking, passport check at entry","就医与应急联络":"Medical care and emergency contacts","涉外门诊、保险直付、12367 咨询":"International clinics, direct billing, 12367 hotline","离境检查":"Departure check","护照、停留期限、海关申报":"Passport, permitted stay, customs declaration","文旅机构 · 机构端":"Travel operators · Institution side","旅行社 / 酒店 / 地接社":"Travel agencies / hotels / local guides","导入团队名单":"Import group roster","按团组 / 散客导入，国籍与免签资格自动分组":"Import by group or FIT, auto-grouped by nationality and visa-free status","生成接待任务包":"Generate host task packs","多语种行前指南、前台登记清单、应急联络卡":"Multilingual pre-departure guides, front-desk checklists, emergency contact cards","进度与合规记录":"Progress and compliance records","登记完成度看板、报送留痕、可导出审计":"Registration board, filing trail, exportable audit","法国团 A（12 人）":"French group A (12 pax)","免签 · 3 天":"Visa-free · 3 days","Dupont（法国）":"Dupont (France)","免签 · 自由行":"Visa-free · Independent","Kim（韩国）":"Kim (Korea)","免签 · 过境":"Visa-free · Transit","来华高校留学生":"International students in China","录取、签证、报到、居留、校园生活——教育端完整系统，学生端与高校机构端都可操作。":"Admission, visa, enrolment, residence permit, campus life — a complete education-side system, student and university sides both demo-ready.","完整版 · 双端可用":"Full version · both sides available","进入教育端完整系统":"Open the full education system","来华入境商务客":"Business visitors to China","参展、采购、商务拜访——签证核对、邀请函、展会证件与住宿登记，个人与会展机构双端。":"Exhibiting, sourcing, business visits — visa checks, invitation letters, expo badges and stay registration, for individuals and organisers.","双端可演示":"Demo version · both sides available","InboundGo_商务客.html":"InboundGo_Business.html","选择客户端 / 机构端":"Choose client / institution side","免签资格、住宿登记、支付通讯、退税——自由行游客与旅行社、酒店双端。":"Visa-free eligibility, stay registration, payments, tax refund — for independent travelers, agencies and hotels.","InboundGo_游客.html":"InboundGo_Tourist.html","InboundGo · 来华入境通":"InboundGo · China Entry Concierge","入境那些事，跟着做就行":"Arriving in China: just follow the steps","签证、住宿登记、居留、支付、退税——按人群排好顺序，该办什么、什么时候办，每条附官方政策来源。":"Visa, stay registration, residence, payments, tax refund — ordered by traveler type: what to do, and when, each citing official policy sources.","留学生分支为完备演示版（含十三语种与校本流程）；商务客与游客分支为可演示版本（中英双语），正在按“3 城 3 类人群”补齐可溯源知识库。":"The student branch is a complete system (13 languages, campus process); business and tourist branches are demo-ready in Chinese and English, with a traceable 3-city, 3-audience knowledge base in progress.","首页":"Home","本分支为效果示意：界面与流程可演示，具体时限、材料与办理地点由智能体确认城市与签证类型后，引用官方来源给出。":"This branch is an illustrative build: the interface and flows are demonstrable; specific deadlines, documents and offices are confirmed by the agent based on city and visa type, citing official sources.","客户端":"Client side","演示清单只列事项，不写死时限——具体时限因城市、签证类型与住宿方式而异，以当地公安机关与官方最新要求为准。":"Demo checklists list tasks only, without fixed deadlines — deadlines vary by city, visa type and accommodation, and follow the latest local police and official requirements.","已完成":"Completed","进行中":"In progress","待处理":"Pending","机构端":"Institution side","机构端的批量管理、审计与系统对接为后续产品能力；本页演示交付流程与信息结构。":"Bulk management, audit and system integration on the institution side are planned capabilities; this page demonstrates the delivery flow and information architecture.","InboundGo · 来华高校留学生":"InboundGo · International students in China","来华那些事，跟着做就行":"Studying in China: just follow the steps","教育端完整系统：学生端按阶段办手续、看提醒；高校机构端一键生成国别指南与行前清单。十三语种，含中山大学校本流程。":"A complete education-side system: students follow phased procedures with reminders; universities generate country guides and pre-departure checklists in one click. 13 languages, including SYSU campus process.","留学生":"Students","教育端为独立完整网页系统，将在新标签页打开；进入后可在首页选择“学生端 / 机构端”。":"The education system is a separate full web app and opens in a new tab; choose student or institution side once inside.","InboundGo 智能体":"InboundGo Agent","商务客":"Business","游客":"Tourists","关于我们":"About us","问 AI 助手":"Ask AI","来华入境通":"China Entry Concierge","每条建议附政策来源与核对日期 · 无来源不硬答":"Sources and check dates on every answer · no source, no guess","回答附官方来源与核对日期 · 需联网":"Official sources and check dates · requires internet","新窗口打开 ↗":"Open in new window ↗","智能体待接入":"Agent not connected","InboundGo · 来华入境通 — 总门户":"InboundGo · China Entry Concierge — Portal","InboundGo · 来华入境通":"InboundGo · China Entry Concierge — Illustrative build","口径：主文只写事项；具体时限由智能体确认城市与签证类型后，引用官方来源给出":"Note: items only; deadlines are confirmed by the agent based on city and visa type, citing official sources","AI 助手":"Ask AI","三大客群 · 双端服务":"Three audiences · Two-sided service","先选你是谁，再选怎么办":"Pick who you are, then what to do","每一步都有指引、有回应、有着落。同一套可溯源政策库，个人给清单与提醒，机构给批量任务包与交付记录。":"Onboarding-style guidance for serious immigration compliance — every step has an instruction, a response, a resolution. One traceable policy base: checklists and reminders for individuals, bulk task packs and delivery records for institutions.","双端架构":"Two-sided architecture","TO C · 客户端":"TO C · Client side","个人：一条带日期的办理路径":"Individuals: one dated path to completion","填一次基本信息，每一步按顺序排好，到期前主动提醒。":"Enter basic details once; every step is sequenced, with reminders before each deadline.","TO B · 机构端":"TO B · Institution side","机构：批量交付与留痕":"Institutions: bulk delivery with an audit trail","高校、展会平台、会展企业、旅行社、酒店，把接待能力产品化。":"Universities, expo platforms, exhibition companies, agencies and hotels: productise your reception capacity.","多语种指引 · 教育端已覆盖十三语种":"Multilingual guidance · 13 languages on the education side","缺信息先追问，无来源不硬答":"Asks when information is missing; never answers without a source","数据仅存本机，不上传":"Demo data stays on this device, never uploaded","把具体情况交给智能体":"Hand the specifics to the agent","告诉它你的国籍、城市、日期与签证类型，它会补全信息、给出带官方来源的任务清单；没有来源的它会直说“待核实”。":"Tell it your nationality, city, dates and visa type: it fills the gaps and returns a task list with official sources — anything unsourced is flagged as unverified.","开始对话":"Start the conversation","每条政策附官方来源与核对日期":"Every policy item cites its official source and check date"}</script>
+<script>
+/* =========================================================================
+   配置：智能体嵌入
+   在超算平台发布智能体后，把分享/嵌入链接填到下面引号里，即可全站嵌入。
+   若平台禁止 iframe 嵌入（X-Frame-Options），抽屉会自动降级为“新窗口打开”。
+   ========================================================================= */
+window.INBOUNDGO_AGENT_URL = "https://www.scnet.cn/ui/aihub/agent/ghx2157693885/inboundgo-entry-assistant";
+
+/* 教育端完整系统（留学生分支）的相对入口：两个项目文件夹需同在桌面 */
+var EDU_INDEX = "edu/index.html";
+
+(function(){
+"use strict";
+
+/* ---------- 小工具 ---------- */
+var ICONS = {
+  right:'<path d="M9 6l6 6-6 6"/>',
+  check:'<path d="M4.5 12.5l5 5 10-11"/>',
+  shield:'<path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9-4.1-1.1-7-4.8-7-9V6l7-3z"/><path d="M9.5 12.5l1.8 1.8 3.4-3.8"/>',
+  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.4 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.4-3.8-8.5S9.5 5.9 12 3.5z"/>',
+  chat:'<path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.3-4.1A7.5 7.5 0 1 1 20 12z"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+  student:'<path d="M12 4L3 8.5 12 13l9-4.5L12 4z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+  org:'<path d="M4 21V6a1 1 0 0 1 1-1h7v16"/><path d="M12 10h7a1 1 0 0 1 1 1v10"/><path d="M7 9h2M7 13h2M7 17h2M15 14h2M15 18h2"/>',
+  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 20c0-2-.7-3.6-1.8-4.7"/>',
+  doc:'<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+  bell:'<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 19a2 2 0 0 0 4 0"/>',
+  layers:'<path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/>',
+  plane:'<path d="M10 13.5L3 11V8.5l7 1.5V6a2 2 0 1 1 4 0v4l7-1.5V11l-7 2.5V17l2.5 1.5V20L12 19l-4.5 2v-1.5L10 17v-3.5z"/>',
+  sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>',
+  external:'<path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>',
+  lock:'<rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>'
+};
+function I(name,cls){return '<span class="ico '+(cls||'')+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[name]||ICONS.info)+'</svg></span>';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+/* ---------- 演示数据（效果示意：只写事项，不写死时限） ---------- */
+var SRC_PH = "来源：官方知识库接入后逐条标注";
+var DATA = {
+  business:{
+    name:"入境商务客", img:"assets/city-dusk.jpg",
+    heroT:"参展采购那些事，跟着做就行",
+    heroSub:"签证核对、邀请函、住宿登记、展会证件、支付退税——按行程排好顺序，每条附官方来源。",
+    c:{
+      title:"商务客 · 客户端", who:"参展 / 采购 / 商务拜访",
+      persona:["示例身份：德国护照","来华目的：广交会采购","入境城市：广州","停留：7 天（示例）"],
+      stages:[
+        {t:"行前准备",tag:"入境前",tasks:[
+          ["签证类型核对","M / F / 免签资格，以中国领事服务网为准"],
+          ["邀请函与展会注册","主办方邀请函、采购商注册凭证"],
+          ["住宿预订","酒店或公寓，确认能否代办住宿登记"],
+          ["保险与材料清单","护照、照片、行程单、保险单"]]},
+        {t:"入境后",tag:"抵达当日",tasks:[
+          ["住宿登记","酒店代办或自行申报，按当地公安要求"],
+          ["手机卡与移动支付","营业厅实名办理、绑定境外卡"],
+          ["展会证件领取","凭注册凭证与护照现场领取"]]},
+        {t:"停留期间",tag:"展会期间",tasks:[
+          ["展会日程与翻译材料","展位图、论坛日程、多语种合同模板"],
+          ["商务票据与发票","采购凭证、发票与退税资格核对"],
+          ["停留延期评估","如需延期，提前向出入境咨询"]]},
+        {t:"离境",tag:"返程前",tasks:[
+          ["离境退税","如适用，按海关与税务要求办理"],
+          ["证件与物品检查","护照、签证有效期、海关申报"]]}
+      ]
+    },
+    b:{
+      title:"会展机构 · 机构端", who:"展会平台 / 会展企业 / 主办机构",
+      flow:[
+        ["导入名单","展商 / 买家名单批量导入，按国籍与签证类型分组"],
+        ["生成入境事务包","一键生成多语种行前指南、材料清单与现场求助卡"],
+        ["进度与审计","完成进度看板、到期提醒、操作留痕可导出"]
+      ],
+      rows:[
+        ["Müller（德国）","M 签证 · 采购","行前包已发送","doing"],
+        ["Tanaka（日本）","免签 · 观展","住宿登记已完成","done"],
+        ["Silva（巴西）","M 签证 · 参展","材料清单待确认","todo"]
+      ]
+    }
+  },
+  tourist:{
+    name:"来华游客", img:"assets/life-dining.jpg",
+    heroT:"游中国那些事，跟着做就行",
+    heroSub:"免签资格、住宿登记、支付通讯、景区预约、离境退税——按旅程排好顺序，每条附官方来源。",
+    c:{
+      title:"游客 · 客户端", who:"自由行 / 团队游 / 过境游",
+      persona:["示例身份：法国护照","来华目的：旅游","入境城市：上海","停留：3 天（示例）"],
+      stages:[
+        {t:"行前准备",tag:"入境前",tasks:[
+          ["免签资格与停留期限核对","按国籍与最新政策，以官方发布为准"],
+          ["住宿预订","确认酒店可代办住宿登记"],
+          ["保险与支付准备","旅行保险、境外卡绑定移动支付"],
+          ["行程与预约","景区预约规则、交通与通讯方案"]]},
+        {t:"入境后",tag:"抵达当日",tasks:[
+          ["住宿登记","酒店代办或自行申报，按当地公安要求"],
+          ["手机卡 / 上网","营业厅或 eSIM，实名办理"],
+          ["交通卡与支付","交通联合卡、移动支付扫码"]]},
+        {t:"停留期间",tag:"游览期间",tasks:[
+          ["景区预约与票务","实名预约、护照入场核验"],
+          ["就医与应急联络","涉外门诊、保险直付、12367 咨询"]]},
+        {t:"离境",tag:"返程前",tasks:[
+          ["离境退税","如适用，按海关与税务要求办理"],
+          ["离境检查","护照、停留期限、海关申报"]]}
+      ]
+    },
+    b:{
+      title:"文旅机构 · 机构端", who:"旅行社 / 酒店 / 地接社",
+      flow:[
+        ["导入团队名单","按团组 / 散客导入，国籍与免签资格自动分组"],
+        ["生成接待任务包","多语种行前指南、前台登记清单、应急联络卡"],
+        ["进度与合规记录","登记完成度看板、报送留痕、可导出审计"]
+      ],
+      rows:[
+        ["法国团 A（12 人）","免签 · 3 天","行前包已发送","doing"],
+        ["Dupont（法国）","免签 · 自由行","住宿登记已完成","done"],
+        ["Kim（韩国）","免签 · 过境","材料清单待确认","todo"]
+      ]
+    }
+  }
+};
+
+/* ---------- 视图模板 ---------- */
+function heroHTML(img,eyebrow,title,sub,mini){
+  return '<section class="hero'+(mini?' mini':'')+'">'+
+    '<div class="hero-media"><img src="'+img+'" alt=""></div><div class="hero-scrim"></div>'+
+    '<div class="hero-in"><div class="eyebrow">'+esc(eyebrow)+'</div><h1>'+esc(title)+'</h1>'+
+    (sub?'<p class="hero-sub">'+esc(sub)+'</p>':'')+'</div></section>';
+}
+function noteHTML(text,green){
+  return '<div class="note'+(green?' green':'')+'">'+I(green?'shield':'info')+'<div>'+esc(text)+'</div></div>';
+}
+function agentPanelHTML(seg){
+  return '<div class="agent-panel">'+I('sparkle')+
+    '<div><h3>把具体情况交给智能体</h3><p>告诉它你的国籍、城市、日期与签证类型，它会补全信息、给出带官方来源的任务清单；没有来源的它会直说“待核实”。</p></div>'+
+    '<button class="btn" onclick="AgentUI.open(\''+seg+'\')">'+I('chat')+'开始对话</button></div>';
+}
+function crumbHTML(items){
+  return '<div class="wrap crumb">'+items.map(function(it,i){
+    return i<items.length-1?'<a href="'+it[1]+'">'+esc(it[0])+'</a> / ':'<span>'+esc(it[0])+'</span>';
+  }).join('')+'</div>';
+}
+
+/* ----- 首页 ----- */
+function viewHome(){
+  var auds=[
+    {n:"01",t:"来华高校留学生",d:"录取、签证、报到、居留、校园生活——教育端完整系统，学生端与高校机构端都可操作。",img:"assets/journey-campus.jpg",badge:"完整版 · 双端可用",cls:"full",href:EDU_INDEX,go:"进入教育端完整系统",ext:true},
+    {n:"02",t:"来华入境商务客",d:"参展、采购、商务拜访——签证核对、邀请函、展会证件与住宿登记，个人与会展机构双端。",img:"assets/business-expo.jpg",badge:"双端可用",cls:"demo",href:"InboundGo_商务客.html",go:"选择客户端 / 机构端"},
+    {n:"03",t:"来华游客",d:"免签资格、住宿登记、支付通讯、退税——自由行游客与旅行社、酒店双端。",img:"assets/tourist-bund.jpg",badge:"双端可用",cls:"demo",href:"InboundGo_游客.html",go:"选择客户端 / 机构端"}
+  ];
+  return heroHTML("assets/hero-branded.jpg","InboundGo · 来华入境通","入境那些事，跟着做就行",
+    "签证、住宿登记、居留、支付、退税——按人群排好顺序，该办什么、什么时候办，每条附官方政策来源。")+
+  '<section class="section"><div class="wrap">'+
+    '<div class="sec-head reveal">三大客群 · 双端服务</div>'+
+    '<h2 class="sec-title reveal">先选你是谁，再选怎么办</h2>'+
+    '<p class="sec-lead reveal">每一步都有指引、有回应、有着落。同一套可溯源政策库，个人给清单与提醒，机构给批量任务包与交付记录。</p>'+
+    '<div class="aud-grid">'+auds.map(function(a){
+      return '<a class="aud-card reveal" href="'+a.href+'"'+(a.ext?' target="_blank" rel="noopener"':'')+'>'+
+        '<div class="aud-thumb"><span class="aud-badge '+a.cls+'">'+esc(a.badge)+'</span><img src="'+a.img+'" alt="" loading="lazy"></div>'+
+        '<span class="aud-num">'+a.n+'</span><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p>'+
+        '<span class="aud-go">'+esc(a.go)+I(a.ext?'external':'right')+'</span></a>';
+    }).join('')+'</div>'+
+  '</div></section>'+
+  '<section class="section alt"><div class="wrap">'+
+    '<div class="sec-head reveal">双端架构</div>'+
+    '<div class="side-grid">'+
+      '<div class="side-card reveal">'+I('users')+'<div class="who">TO C · 客户端</div><h3>个人：一条带日期的办理路径</h3><p>填一次基本信息，每一步按顺序排好，到期前主动提醒。</p><ul>'+
+        ['分阶段任务清单与材料模板','多语种指引，术语经过回译校验','每条附官方来源与核对日期'].map(function(x){return '<li>'+I('check')+esc(x)+'</li>';}).join('')+'</ul></div>'+
+      '<div class="side-card reveal">'+I('org')+'<div class="who">TO B · 机构端</div><h3>机构：批量交付与留痕</h3><p>高校、展会平台、会展企业、旅行社、酒店，把接待能力产品化。</p><ul>'+
+        ['名单导入，一键生成入境事务包','进度看板与到期提醒','操作留痕，审计记录可导出'].map(function(x){return '<li>'+I('check')+esc(x)+'</li>';}).join('')+'</ul></div>'+
+    '</div>'+
+  '</div></section>'+
+  '<section class="section"><div class="wrap">'+
+    '<div class="trust-row reveal">'+
+      '<div>'+I('shield')+'每条政策附官方来源与核对日期</div>'+
+      '<div>'+I('globe')+'多语种指引 · 教育端已覆盖十三语种</div>'+
+      '<div>'+I('chat')+'缺信息先追问，无来源不硬答</div>'+
+      '<div>'+I('lock')+'数据仅存本机，不上传</div>'+
+    '</div>'+
+    agentPanelHTML("home")+
+  '</div></section>';
+}
+
+/* ----- 分支落地页：双端选择 ----- */
+function viewBranch(seg){
+  var d=DATA[seg];
+  return heroHTML(d.img,"InboundGo · "+d.name,d.heroT,d.heroSub,true)+
+  crumbHTML([["首页","#/"],[d.name,""]])+
+  '<section class="section"><div class="wrap">'+
+    '<div class="sec-head reveal">选择你的入口</div>'+
+    '<div class="side-grid">'+
+      '<a class="side-card reveal" href="#/'+seg+'/c">'+I('users')+
+        '<div class="who">TO C · 客户端</div><h3>'+esc(d.c.title)+'</h3><p>'+esc(d.c.who)+'</p><ul>'+
+        ['按时间轴排好的任务清单','材料模板与多语种指引','每条附官方来源与核对日期'].map(function(x){return '<li>'+I('check')+esc(x)+'</li>';}).join('')+
+        '</ul><span class="side-go">进入客户端演示'+I('right')+'</span></a>'+
+      '<a class="side-card reveal" href="#/'+seg+'/b">'+I('org')+
+        '<div class="who">TO B · 机构端</div><h3>'+esc(d.b.title)+'</h3><p>'+esc(d.b.who)+'</p><ul>'+
+        ['名单导入，批量生成接待任务包','进度看板与到期提醒','合规留痕与审计导出'].map(function(x){return '<li>'+I('check')+esc(x)+'</li>';}).join('')+
+        '</ul><span class="side-go">进入机构端演示'+I('right')+'</span></a>'+
+    '</div>'+
+    agentPanelHTML(seg)+
+  '</div></section>';
+}
+
+/* ----- 客户端演示视图 ----- */
+function viewClient(seg){
+  var d=DATA[seg],c=d.c;
+  return crumbHTML([["首页","#/"],[d.name,"#/"+seg],["客户端",""]])+
+  '<section class="section"><div class="wrap">'+
+    '<div class="sec-head reveal">'+esc(c.title)+'</div>'+
+    '<h2 class="sec-title reveal">一条带日期的办理路径</h2>'+
+    '<p class="sec-lead reveal">下面是示例身份的任务清单。每个任务的时限、材料与办理地点由智能体按你的城市与签证类型，引用官方来源生成。</p>'+
+    '<div class="persona reveal">'+c.persona.map(function(p){return '<span>'+esc(p)+'</span>';}).join('')+'</div>'+
+    '<div class="stage-grid">'+c.stages.map(function(s){
+      return '<div class="stage reveal"><div class="stage-head">'+esc(s.t)+'<small>'+esc(s.tag)+'</small></div>'+
+        s.tasks.map(function(t){
+          return '<div class="task"><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span><span class="src">'+I('shield')+esc(SRC_PH)+'</span></div>';
+        }).join('')+'</div>';
+    }).join('')+'</div>'+
+    agentPanelHTML(seg)+
+  '</div></section>';
+}
+
+/* ----- 机构端演示视图 ----- */
+function viewOrg(seg){
+  var d=DATA[seg],b=d.b;
+  var pill={done:"已完成",doing:"进行中",todo:"待处理"};
+  return crumbHTML([["首页","#/"],[d.name,"#/"+seg],["机构端",""]])+
+  '<section class="section"><div class="wrap">'+
+    '<div class="sec-head reveal">'+esc(b.title)+'</div>'+
+    '<h2 class="sec-title reveal">把接待能力变成批量交付</h2>'+
+    '<p class="sec-lead reveal">'+esc(b.who)+'：名单进来，任务包出去，进度与留痕看得见。</p>'+
+    '<div class="flow-grid">'+b.flow.map(function(f,i){
+      return '<div class="flow-step reveal"><span class="n">STEP 0'+(i+1)+'</span><h4>'+esc(f[0])+'</h4><p>'+esc(f[1])+'</p></div>';
+    }).join('')+'</div>'+
+    '<table class="mock-table reveal"><thead><tr><th>对象（示例）</th><th>身份 / 行程</th><th>进度</th></tr></thead><tbody>'+
+      b.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><span class="pill '+r[3]+'">'+pill[r[3]]+'</span> · '+esc(r[2])+'</td></tr>';}).join('')+
+    '</tbody></table>'+
+    agentPanelHTML(seg)+
+  '</div></section>';
+}
+
+/* ----- 留学生分支：跳转教育端 ----- */
+function viewStudents(){
+  return heroHTML("assets/journey-campus.jpg","InboundGo · 来华高校留学生","来华那些事，跟着做就行",
+    "教育端完整系统：学生端按阶段办手续、看提醒；高校机构端一键生成国别指南与行前清单。十三语种，含中山大学校本流程。",true)+
+  crumbHTML([["首页","#/"],["留学生",""]])+
+  '<section class="section"><div class="wrap">'+
+    '<div class="sec-head reveal">完整版 · 双端已可演示</div>'+
+    '<div class="side-grid">'+
+      '<a class="side-card reveal" href="'+EDU_INDEX+'" target="_blank" rel="noopener">'+I('student')+
+        '<div class="who">TO C · 学生端</div><h3>留学生 · 客户端</h3><p>行前、抵达、在校、离境四阶段，任务带日期与提醒。</p><ul>'+
+        ['签证、报到、居留、保险、就医、支付','十三语种界面与政策术语对齐','每条政策附官方来源与更新时间'].map(function(x){return '<li>'+I('check')+esc(x)+'</li>';}).join('')+
+        '</ul><span class="side-go">打开教育端完整系统'+I('external')+'</span></a>'+
+      '<a class="side-card reveal" href="'+EDU_INDEX+'" target="_blank" rel="noopener">'+I('org')+
+        '<div class="who">TO B · 高校机构端</div><h3>高校 · 机构端</h3><p>国际处与接待老师：按国别批量生成指南与清单。</p><ul>'+
+        ['国别指南与行前清单一键生成','新生批次进度看板','校本流程（中山大学试点）'].map(function(x){return '<li>'+I('check')+esc(x)+'</li>';}).join('')+
+        '</ul><span class="side-go">打开教育端完整系统'+I('external')+'</span></a>'+
+    '</div>'+
+    agentPanelHTML("students")+
+  '</div></section>';
+}
+
+/* ---------- 路由 ---------- */
+var ROUTES={
+  "":viewHome,"/":viewHome,
+  "/students":viewStudents,
+  "/business":function(){return viewBranch("business");},
+  "/tourist":function(){return viewBranch("tourist");},
+  "/business/c":function(){return viewClient("business");},
+  "/business/b":function(){return viewOrg("business");},
+  "/tourist/c":function(){return viewClient("tourist");},
+  "/tourist/b":function(){return viewOrg("tourist");}
+};
+var EN=JSON.parse(document.getElementById('i18nEn').textContent||"{}");
+var LANG="zh";
+var ZHSAVE=new WeakMap();
+function walkText(root,fn){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),ns=[],n;
+  while(n=w.nextNode()){ns.push(n);}
+  ns.forEach(fn);
+}
+function toEN(root){
+  walkText(root,function(n){
+    var t=(n.nodeValue||"").trim(); if(!t||!EN[t])return;
+    if(!ZHSAVE.has(n))ZHSAVE.set(n,n.nodeValue);
+    n.nodeValue=n.nodeValue.replace(t,EN[t]);
+  });
+}
+function toZH(root){
+  walkText(root,function(n){ if(ZHSAVE.has(n))n.nodeValue=ZHSAVE.get(n); });
+}
+function applyLang(){
+  if(LANG==="en"){toEN(document.body);}else{toZH(document.body);}
+  var b=document.getElementById("langBtn"); if(b)b.textContent=LANG==="en"?"中文":"EN";
+  document.documentElement.setAttribute("lang",LANG==="en"?"en":"zh-CN");
+}
+function render(){
+  var h=(location.hash||"#/").slice(1);
+  var fn=ROUTES[h]||viewHome;
+  document.getElementById("app").innerHTML=fn();
+  var seg=h.split("/")[1]||"home";
+  document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-nav")===seg);});
+  window.scrollTo(0,0);
+  initReveal();
+  applyLang();
+}
+function initReveal(){
+  var els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in");});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+}
+window.IBG={toggleLang:function(){
+  LANG=LANG==="en"?"zh":"en";
+  render();
+  applyLang();
+}};
+window.addEventListener("hashchange",render);
+render();
+applyLang();
+
+/* ---------- 智能体抽屉 ---------- */
+window.AgentUI={
+  open:function(seg){
+    var body=document.getElementById("drawerBody");
+    var url=window.INBOUNDGO_AGENT_URL;
+    if(url){
+      body.innerHTML='<iframe src="'+esc(url)+'" title="InboundGo 智能体" allow="microphone"></iframe><a class="drawer-ext" href="'+esc(url)+'" target="_blank" rel="noopener">新窗口打开 ↗</a>';
+    }else{
+      body.innerHTML='<div class="agent-ph">'+I('sparkle')+
+        '<h4>智能体待接入</h4>'+
+        '<p>在超算平台发布 InboundGo 智能体后，把分享链接填入本文件顶部的配置项，即可在此嵌入对话：</p>'+
+        '<code>window.INBOUNDGO_AGENT_URL = "https://…";</code>'+
+        '</div>';
+    }
+    document.body.classList.add("agent-open");
+  },
+  close:function(){document.body.classList.remove("agent-open");}
+};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")AgentUI.close();});
+
+})();
+</script>
+</body>
+</html>
